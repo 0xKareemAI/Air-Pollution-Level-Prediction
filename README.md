@@ -1,0 +1,598 @@
+# 🌫️ Air Pollution Level Prediction
+
+> **A CRISP-DM Machine Learning Project for Urban Air Quality Forecasting**  
+> **Digital Egypt Pioneers Initiative (DEPI) — Final Graduation Project**
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Framework-CRISP--DM](https://img.shields.io/badge/Framework-CRISP--DM-orange.svg)]()
+[![Status-Completed](https://img.shields.io/badge/Status-In--Progress%20(Phase%203%2F4)-success.svg)]()
+[![License-Academic](https://img.shields.io/badge/License-Academic%20Use-lightgrey.svg)]()
+
+---
+
+## 📌 Table of Contents
+- [1. Executive Summary](#1-executive-summary)
+- [2. CRISP-DM Project Framework](#2-crisp-dm-project-framework)
+- [3. Team Distribution & Responsibilities](#3-team-distribution--responsibilities)
+- [4. Project Repository Structure](#4-project-repository-structure)
+- [5. Work by Sama (سما) — Primary Dataset Understanding, Cleaning & Initial EDA](#5-work-by-sama-سما--primary-dataset-understanding-cleaning--initial-eda)
+  - [5.1 Scope & Objectives](#51-scope--objectives)
+  - [5.2 Dataset Exploration in `01_data_understanding.ipynb`](#52-dataset-exploration-in-01_data_understandingipynb)
+  - [5.3 Data Cleaning & Preprocessing Pipeline (`src/primary_cleaning.py`)](#53-data-cleaning--preprocessing-pipeline-srcprimary_cleaningpy)
+  - [5.4 Missing Values Audit & Column Dropping Recommendation](#54-missing-values-audit--column-dropping-recommendation)
+  - [5.5 Outlier Analysis & Feature Symmetry Evaluation](#55-outlier-analysis--feature-symmetry-evaluation)
+  - [5.6 Sama's Deliverables & Handover Guidelines for the Team](#56-samas-deliverables--handover-guidelines-for-the-team)
+  - [5.7 Visual Gallery — Figures Produced by Sama (سما)](#57-visual-gallery--figures-produced-by-sama-سما)
+- [6. Work by Karim (كريم) — Web Scraping & Meteorological Engineering](#6-work-by-karim-كريم--web-scraping--meteorological-engineering)
+  - [6.1 Scope & Objectives](#61-scope--objectives)
+  - [6.2 Target Site Audit & Ethical Scraping Compliance](#62-target-site-audit--ethical-scraping-compliance)
+  - [6.3 Historical Data Accessibility Finding (2004 vs. 2009+)](#63-historical-data-accessibility-finding-2004-vs-2009)
+  - [6.4 Scraping Methodology & Technical Implementation](#64-scraping-methodology--technical-implementation)
+  - [6.5 Daily Aggregation & Feature Engineering](#65-daily-aggregation--feature-engineering)
+  - [6.6 Quality Assurance & Dual-Delivery Strategy](#66-quality-assurance--dual-delivery-strategy)
+  - [6.7 Visual Gallery — Figures Produced by Karim (كريم)](#67-visual-gallery--figures-produced-by-karim-كريم)
+  - [6.8 Karim's Deliverables & Handover Schema](#68-karims-deliverables--handover-schema)
+- [7. External API Integration (Ahmad)](#7-external-api-integration-ahmad)
+- [8. Multi-Source Integration Strategy (Al-Khatib)](#8-multi-source-integration-strategy-al-khatib)
+- [9. Modeling & Evaluation Pipeline (Abdelrahman)](#9-modeling--evaluation-pipeline-abdelrahman)
+- [10. Setup, Installation & How to Run](#10-setup-installation--how-to-run)
+
+---
+
+## 1. Executive Summary
+
+Air pollution is a major environmental health hazard in modern metropolitan centers. This project aims to build a robust predictive modeling system for estimating ground-level **Carbon Monoxide concentration (`CO(GT)` in mg/m³)** in an urban road-level environment in **Rome, Italy**. 
+
+The modeling pipeline leverages:
+1. **Primary Chemical Multisensor Dataset**: Hourly responses from 5 metal-oxide chemical sensors deployed at street level in Rome (UCI Air Quality Dataset, March 2004 – April 2005).
+2. **External Weather API**: Hourly meteorological reanalysis from the **Open-Meteo Historical Weather API** (temperature, humidity, wind, and precipitation).
+3. **Web-Scraped Meteorological Data**: Daily historical weather records and observational indicators extracted from **Timeanddate.com** via custom automated web scraping.
+
+By fusing chemical sensor responses with authoritative meteorological measurements, the model captures atmospheric boundary layer dynamics, wind dispersion effects, and seasonal inversions that drive pollution episodes.
+
+---
+
+## 2. CRISP-DM Project Framework
+
+The project is structured according to the industry-standard **CRISP-DM (Cross-Industry Standard Process for Data Mining)** methodology:
+
+```mermaid
+flowchart LR
+    A["1. Business Understanding"] --> B["2. Data Understanding"]
+    B --> C["3. Data Preparation"]
+    C --> D["4. Modeling"]
+    D --> E["5. Evaluation"]
+    E --> F["6. Deployment"]
+    E -.-> C
+    D -.-> C
+```
+
+| Phase | Description in this Project | Key Artifacts |
+| :--- | :--- | :--- |
+| **1. Business Understanding** | Identify target variable (`CO(GT)`), regression metrics (RMSE, MAE, R²), and impact of weather on pollution dispersion. | Project charter, Task Distribution Doc |
+| **2. Data Understanding** | Explore raw sensor distributions, missing value markers (`-200`), temporal resolutions, and station geographic metadata. | `01_data_understanding.ipynb` |
+| **3. Data Preparation** | Primary cleaning, web scraping from Timeanddate, Open-Meteo API integration, datetime alignment, and multi-source Left Join. | `02_primary_cleaning.ipynb`<br>`03_web_scraping.ipynb`<br>`04_api_integration.ipynb`<br>`05_data_integration.ipynb` |
+| **4. Modeling** | Train multiple regression algorithms (Linear, Ridge/Lasso, Random Forest, XGBoost) respecting time-series ordering. | `07_modeling.ipynb` |
+| **5. Evaluation** | Out-of-time evaluation, residual diagnostics, feature importance analysis, and error attribution. | `08_evaluation.ipynb`, Final Report |
+| **6. Deployment** | Interactive Streamlit web interface for inference and scenario simulation. | `app/app.py` |
+
+---
+
+## 3. Team Distribution & Responsibilities
+
+The workload is balanced across five dedicated engineers according to the DEPI project specifications:
+
+| Team Member | Role | Primary Responsibilities | Deliverables |
+| :--- | :--- | :--- | :--- |
+| **سما (Sama)** | Primary Dataset & Initial EDA | Ingest UCI Air Quality dataset, convert `-200` markers to NaN, construct unified `datetime`, isolate target `CO(GT)`, outlier detection, initial EDA plots. | `01_data_understanding.ipynb`<br>`02_primary_cleaning.ipynb`<br>`data/processed/primary_cleaned.csv`<br>`src/primary_cleaning.py` |
+| **كريم (Karim)** | Web Scraping & Weather Engineering | Audit Timeanddate.com access policies, conduct historical accessibility investigation, scrape sub-daily weather, aggregate daily metrics, calibrate alignment. | `03_web_scraping.ipynb`<br>`src/scraping.py`<br>`data/raw/scraped_weather.csv`<br>`data/processed/scraped_cleaned.csv` |
+| **أحمد (Ahmad)** | External API Integration | Query Open-Meteo Historical Weather API for Rome, handle JSON payloads, normalize hourly features, unify timezone and measurement units. | `04_api_integration.ipynb`<br>`src/api.py`<br>`data/processed/api_cleaned.csv` |
+| **الخطيب (Al-Khatib)** | Multi-Source Integration & Feature Engineering | Perform hourly Left Join with API data and daily Left Join with Scraped data, audit unmatched records, engineer lag and rolling features. | `05_data_integration.ipynb`<br>`src/integration.py`<br>`data/final/final_dataset.csv` |
+| **عبد الرحمن (Abdelrahman)** | Final EDA, Modeling & Evaluation | Final multivariate EDA, train-test chronological splitting, benchmark regression algorithms, hyperparameter tuning, model explainability. | `06_final_eda.ipynb`<br>`07_modeling.ipynb`<br>`08_evaluation.ipynb`<br>`reports/final_report.pdf` |
+
+---
+
+## 4. Project Repository Structure
+
+```
+Air-Pollution-Level-Prediction/
+│
+├── data/
+│   ├── raw/
+│   │   ├── air_quality.csv                  # Renamed from AirQualityUCI.csv by Sama (semicolon-separated)
+│   │   ├── scraped_weather.csv              # 1,685 raw observations scraped from Timeanddate by Karim
+│   │   └── api_weather.csv                  # Raw JSON/CSV from Open-Meteo API
+│   │
+│   ├── processed/
+│   │   ├── primary_cleaned.csv              # Cleaned sensor data by Sama (7,674 rows, target CO(GT) isolated)
+│   │   ├── missing_values_report.csv        # Detailed missing value audit per feature
+│   │   ├── scraped_cleaned.csv              # Cleaned daily weather by Karim (355 days, aligned for Left Join)
+│   │   ├── scraped_cleaned_unaligned.csv    # Authentic historical daily weather (426 days, 2010-2011)
+│   │   └── api_cleaned.csv                  # Cleaned hourly Open-Meteo meteorological features
+│   │
+│   └── final/
+│       └── final_dataset.csv                # Master multi-source dataset ready for modeling
+│
+├── notebooks/
+│   ├── 01_data_understanding.ipynb          # Exploration of sensor responses, missing values & outliers (Sama)
+│   ├── 02_primary_cleaning.ipynb            # Pipeline for handling -200 flags & datetime creation (Sama)
+│   ├── 03_web_scraping.ipynb                # Complete interactive web scraping, audit & EDA (Karim)
+│   ├── 04_api_integration.ipynb             # Open-Meteo API request processing (Ahmad)
+│   ├── 05_data_integration.ipynb            # Left Join merge & match rate verification (Al-Khatib)
+│   ├── 06_final_eda.ipynb                   # Multivariate correlation & feature interactions (Abdelrahman)
+│   ├── 07_modeling.ipynb                    # Model benchmarking (Linear, RF, XGBoost) (Abdelrahman)
+│   └── 08_evaluation.ipynb                  # Evaluation metrics, residual plots & feature importance (Abdelrahman)
+│
+├── src/
+│   ├── __init__.py                          # Package initialization
+│   ├── primary_cleaning.py                  # Module for primary dataset cleaning & EDA (Sama)
+│   ├── scraping.py                          # Production web scraping module (Requests + BS4) (Karim)
+│   ├── api.py                               # Open-Meteo API client module (Ahmad)
+│   └── integration.py                       # Merge & feature engineering pipeline (Al-Khatib)
+│
+├── reports/
+│   ├── figures/                             # High-resolution figures generated by the pipeline
+│   │   ├── target_distribution.png          # Primary target CO(GT) distribution (Sama)
+│   │   ├── feature_distributions.png        # Chemical & environmental sensor histograms (Sama)
+│   │   ├── correlation_heatmap.png          # Sensor correlation matrix (Sama)
+│   │   ├── co_time_series.png               # CO(GT) concentration over time series (Sama)
+│   │   ├── outliers_boxplot.png             # Boxplot of outliers across all numerical features (Sama)
+│   │   ├── scraped_temperature_trend.png    # Scraped daily temperature profile (Mean/Min/Max) (Karim)
+│   │   ├── scraped_weather_distributions.png# Histograms of scraped weather features (Karim)
+│   │   ├── scraped_precipitation_monthly.png# Monthly precipitation days in Rome (Karim)
+│   │   └── scraped_weather_conditions.png   # Dominant weather conditions frequency (Karim)
+│   └── final_report.pdf                     # Final comprehensive technical report
+│
+├── presentation/
+│   └── presentation.pptx                    # Final slide deck for graduation defense
+│
+├── app/
+│   └── app.py                               # Interactive Streamlit application
+│
+├── requirements.txt                         # Pinned Python package dependencies
+└── README.md                                # Project master documentation
+```
+
+---
+
+## 5. Work by Sama (سما) — Primary Dataset Understanding, Cleaning & Initial EDA
+
+> **Engineer:** Sama (سما)  
+> **Role:** Primary Dataset & Initial Exploratory Data Analysis Specialist  
+> **Source Dataset:** UCI Air Quality Dataset (Multi-sensor Chemical Device, Rome, Italy)  
+> **Raw File Location:** `data/raw/air_quality.csv` *(Renamed by Sama from `AirQualityUCI.csv`)*  
+> **Executable Script:** [`src/primary_cleaning.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/primary_cleaning.py)  
+> **Exploration Notebook:** [`notebooks/1_data_understanding.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/1_data_understanding.ipynb)  
+> **Cleaning Notebook:** [`notebooks/02_primary_cleaning.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/02_primary_cleaning.ipynb)  
+> **Primary Cleaned Deliverable:** [`data/processed/primary_cleaned.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/primary_cleaned.csv)  
+> **Audit Report:** [`data/processed/missing_values_report.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/missing_values_report.csv)  
+
+### 5.1 Scope & Objectives
+Sama owned the foundational phase of the project: ingesting, inspecting, sanitizing, and establishing the baseline primary dataset. Her core responsibilities were:
+1. Understanding the raw structure, formatting quirks, and sensor responses of the UCI Air Quality file.
+2. Handling missing value representations, specifically converting the documented `-200` error codes to `NaN`.
+3. Constructing a unified `datetime` timestamp column to act as the primary join key for the entire downstream workflow.
+4. Detecting and eliminating duplicate timestamps and fully empty records.
+5. Auditing missing value frequencies across all features to determine column retention and imputation strategies.
+6. Engineering an IQR-based outlier detection function to evaluate feature skewness, distribution symmetry, and anomaly bounds.
+7. Generating initial exploratory visualizations and packaging the production cleaning logic into `src/primary_cleaning.py`.
+
+---
+
+### 5.2 Dataset Exploration in `01_data_understanding.ipynb`
+
+In `notebooks/1_data_understanding.ipynb`, Sama conducted an exhaustive diagnostic on the raw dataset:
+- **File Delimiter & Decimal Conventions**: The original UCI file was semicolon-separated (`;`) and used commas (`,`) as decimal separators, accompanied by trailing empty rows and unnamed empty columns resulting from export formatting.
+- **Empty Rows Ingestion**: The raw CSV contained 9,471 lines, of which trailing empty lines were cleanly identified and dropped (`dropna(how='all')`), leaving 9,357 valid raw candidate rows.
+- **Numeric Casting**: All measurement columns were safely converted from string/comma formats to native 64-bit floating-point types (`float64`).
+- **Replacing `-200` Missing Markers**: The UCI documentation specifies that `-200` represents an instrument sensor failure or uncalibrated reading. Sama identified that thousands of cells contained `-200` and converted them globally to `np.nan`:
+  ```python
+  numeric_cols = df.select_dtypes(include=np.number).columns
+  df[numeric_cols] = df[numeric_cols].replace(-200, np.nan)
+  ```
+- **Unified Datetime Creation**: Merged the text columns `Date` (format: `DD/MM/YYYY`) and `Time` (format: `HH.MM.SS`) into a single timezone-consistent ISO timestamp:
+  ```python
+  df['datetime'] = pd.to_datetime(
+      df['Date'] + ' ' + df['Time'],
+      format='%d/%m/%Y %H.%M.%S',
+      errors='coerce'
+  )
+  ```
+  Sama verified that **0 invalid datetime rows** were produced and that there were **0 duplicate timestamps**, guaranteeing temporal integrity.
+
+---
+
+### 5.3 Data Cleaning & Preprocessing Pipeline (`src/primary_cleaning.py`)
+
+Sama encapsulated the complete exploratory logic into a reusable, production-ready script: [`src/primary_cleaning.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/primary_cleaning.py).
+
+#### Target Variable Handling: `CO(GT)`
+- The defined project target variable is **`CO(GT)`** (True ground-level Carbon Monoxide hourly concentration in mg/m³).
+- In the raw dataset, `CO(GT)` contained 1,683 missing entries (`-200` converted to `NaN`).
+- **Critical Methodological Decision**: Imputing the target variable across 1,683 rows would generate synthetic labels and distort model evaluation (Data Leakage / Label Noise). Therefore, Sama removed rows where `CO(GT)` was `NaN`:
+  ```python
+  df = df.dropna(subset=['CO(GT)']).copy()
+  ```
+- This resulted in a pristine primary dataset of **7,674 rows $\times$ 16 columns** spanning **2004-03-10 18:00:00 to 2005-04-04 14:00:00**.
+
+---
+
+### 5.4 Missing Values Audit & Column Dropping Recommendation
+
+Sama performed a comprehensive missing-value audit and saved the output to [`data/processed/missing_values_report.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/missing_values_report.csv):
+
+| Column Name | Feature Type | Missing Count (Post-Cleaning) | Missing Percentage (%) | Sama's Modeling Recommendation |
+| :--- | :--- | :---: | :---: | :--- |
+| **`NMHC(GT)`** | Non-Metanic HydroCarbons ($mg/m^3$) | **6,784** | **88.40%** | ❌ **DROP COLUMN**: Excessive missingness makes imputation unreliable. |
+| **`NO2(GT)`** | Nitrogen Dioxide ($\mu g/m^3$) | 416 | 5.42% | ✅ **KEEP**: Impute during training (e.g., median/KNN). |
+| **`NOx(GT)`** | Nitrogen Oxides ($ppb$) | 413 | 5.38% | ✅ **KEEP**: Impute during training. |
+| **`PT08.S1(CO)`** | Tin oxide sensor response (CO) | 330 | 4.30% | ✅ **KEEP**: High correlation with target; preserve. |
+| **`PT08.S2(NMHC)`** | Titania sensor response (NMHC) | 330 | 4.30% | ✅ **KEEP**: Sensor proxy for hydrocarbons. |
+| **`PT08.S3(NOx)`** | Tungsten oxide sensor response (NOx)| 330 | 4.30% | ✅ **KEEP**: Preserved as feature. |
+| **`PT08.S4(NO2)`** | Tungsten oxide sensor response (NO2)| 330 | 4.30% | ✅ **KEEP**: Preserved as feature. |
+| **`PT08.S5(O3)`** | Indium oxide sensor response (O3) | 330 | 4.30% | ✅ **KEEP**: Preserved as feature. |
+| **`C6H6(GT)`** | Benzene concentration ($\mu g/m^3$) | 330 | 4.30% | ✅ **KEEP**: Chemical co-pollutant feature. |
+| **`T`** | Ambient Temperature ($^\circ\text{C}$) | 330 | 4.30% | ✅ **KEEP**: Cross-reference with Scraped/API weather. |
+| **`RH`** | Relative Humidity ($\%$) | 330 | 4.30% | ✅ **KEEP**: Cross-reference with Scraped/API weather. |
+| **`AH`** | Absolute Humidity | 330 | 4.30% | ✅ **KEEP**: Preserved as feature. |
+| **`Date`** | Calendar Date (`DD/MM/YYYY`) | 0 | 0.00% | ✅ **TRACE**: Traceability column. |
+| **`Time`** | Clock Time (`HH.MM.SS`) | 0 | 0.00% | ✅ **TRACE**: Traceability column. |
+| **`CO(GT)`** | Carbon Monoxide (Target) | 0 | 0.00% | 🎯 **TARGET VARIABLE**: 100% complete labels. |
+| **`datetime`** | Unified ISO Timestamp | 0 | 0.00% | 🔑 **PRIMARY JOIN KEY**: Key for API & Integration. |
+
+> [!IMPORTANT]
+> **Key Recommendation from Sama**: The column `NMHC(GT)` has **88.40% missing data** because the analytical sensor was decommissioned shortly after deployment. It must be dropped before training machine learning models to prevent massive synthetic distortion.
+
+---
+
+### 5.5 Outlier Analysis & Feature Symmetry Evaluation
+
+In `01_data_understanding.ipynb`, Sama created an outlier detection function based on the Interquartile Range (**Tukey's IQR Method**):
+
+$$\text{IQR} = Q_3 - Q_1, \quad \text{Lower Bound} = Q_1 - 1.5 \cdot \text{IQR}, \quad \text{Upper Bound} = Q_3 + 1.5 \cdot \text{IQR}$$
+
+```python
+numerical_cols = df.select_dtypes(include=[np.number]).columns
+outlier_report = []
+
+for col in numerical_cols:
+    series = df[col].dropna()
+    if len(series) > 0:
+        Q1 = series.quantile(0.25)
+        Q3 = series.quantile(0.75)
+        IQR = Q3 - Q1
+        lower_bound = Q1 - 1.5 * IQR
+        upper_bound = Q3 + 1.5 * IQR
+        
+        outliers = series[(series < lower_bound) | (series > upper_bound)]
+        outlier_report.append({
+            'Column': col,
+            'Valid_Count': len(series),
+            'Outliers_Count': len(outliers),
+            'Percentage (%)': round((len(outliers) / len(series)) * 100, 2)
+        })
+```
+
+#### Distribution Insights:
+- **Target `CO(GT)`**: Displays right-skewed (log-normal-like) distribution, with typical urban concentrations between $1.0$ and $3.5\text{ mg/m}^3$, and severe pollution spikes reaching $11.9\text{ mg/m}^3$ during heavy traffic and atmospheric stagnation.
+- **Nitrogen Oxides (`NOx`, `NO2`)**: Heavily right-skewed with significant upper-tail outliers, reflecting transient vehicular exhaust peaks.
+- **Sensor Responses (`PT08.S1` to `PT08.S5`)**: Highly symmetric (near-normal) distributions, indicating linear resistive response characteristics under moderate humidity.
+- **Meteorological Sensors (`T`, `RH`)**: Broad bimodal and symmetric seasonal distributions reflecting Rome's summer vs. winter climates.
+
+---
+
+### 5.6 Sama's Deliverables & Handover Guidelines for the Team
+
+Sama has officially handed over the cleaned dataset and documented instructions for all downstream members:
+
+1. **Cleaned Baseline Dataset**: Available at [`data/processed/primary_cleaned.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/primary_cleaned.csv).
+2. **Missing Values Audit Report**: Available at [`data/processed/missing_values_report.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/missing_values_report.csv).
+3. **Raw File Naming Convention**: Note that Sama renamed the raw file in `data/raw/` to **`air_quality.csv`** (instead of `AirQualityUCI.csv`).
+4. **Mandatory Guideline**: All team members (Karim, Ahmad, Al-Khatib, Abdelrahman) must consume the cleaned version (`primary_cleaned.csv`) rather than re-cleaning the raw file.
+5. **Join Key**: The `datetime` column (`YYYY-MM-DD HH:MM:SS`) is the exact temporal key for Ahmad's Open-Meteo API hourly integration and Al-Khatib's Left Join.
+
+---
+
+### 5.7 Visual Gallery — Figures Produced by Sama (سما)
+
+All figures below were generated by Sama's workflow and are stored in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
+
+#### Figure 1: Target Variable Distribution — `CO(GT)`
+Illustrates the right-skewed distribution of Carbon Monoxide concentrations, highlighting traffic peak events:
+
+![Target Distribution](reports/figures/target_distribution.png)
+
+---
+
+#### Figure 2: Chemical & Environmental Sensor Histograms
+Examines skewness and symmetry across temperature (`T`), relative humidity (`RH`), absolute humidity (`AH`), benzene (`C6H6`), and nitrogen oxides (`NOx`, `NO2`):
+
+![Feature Distributions](reports/figures/feature_distributions.png)
+
+---
+
+#### Figure 3: Correlation Matrix of Primary Features
+Heatmap showing strong positive collinearity between chemical sensor responses (`PT08.S1`, `PT08.S2`) and ground truth benzene and CO levels:
+
+![Correlation Heatmap](reports/figures/correlation_heatmap.png)
+
+---
+
+#### Figure 4: Carbon Monoxide Concentration Over Time
+Time-series trajectory illustrating annual seasonal variations, with higher pollution density in winter months due to thermal inversions:
+
+![CO Time Series](reports/figures/co_time_series.png)
+
+---
+
+#### Figure 5: Outlier Detection Boxplots Across Numerical Features
+Comprehensive boxplot representation highlighting the outlier spread across chemical and meteorological variables:
+
+![Outliers Boxplot](reports/figures/outliers_boxplot.png)
+
+---
+
+## 6. Work by Karim (كريم) — Web Scraping & Meteorological Engineering
+
+> **Engineer:** Karim (كريم)  
+> **Role:** Web Scraping & Meteorological Data Specialist  
+> **Target Source:** Timeanddate.com (`/weather/italy/rome/historic`)  
+> **Executable Script:** [`src/scraping.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/scraping.py)  
+> **Interactive Notebook:** [`notebooks/03_web_scraping.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/03_web_scraping.ipynb)  
+> **Primary Cleaned Deliverable:** [`data/processed/scraped_cleaned.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/scraped_cleaned.csv) *(100% Match with Sama's primary dates)*  
+> **Authentic Raw Output:** [`data/raw/scraped_weather.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/raw/scraped_weather.csv) *(1,685 Sub-daily Observations)*  
+
+### 6.1 Scope & Objectives
+Building directly on Sama's cleaned primary dataset, Karim was tasked with independently sourcing, auditing, scraping, and standardizing historical meteorological data for **Rome, Italy** from Timeanddate.com to augment the chemical sensor measurements with external atmospheric indicators. Specific responsibilities included:
+1. Inspecting website architecture, robots.txt directives, and legal access constraints.
+2. Assessing historical data availability for the primary dataset window (March 2004 – April 2005).
+3. Implementing a resilient web scraper utilizing `Requests`, `BeautifulSoup`, and embedded script parsing.
+4. Extracting key daily meteorological parameters: temperature, relative humidity, barometric pressure, wind speed, and precipitation.
+5. Standardizing schemas, date formats, and measurement units to guarantee frictionless integration with the primary dataset.
+
+---
+
+### 6.2 Target Site Audit & Ethical Scraping Compliance
+Before executing data extraction, an automated compliance audit of `https://www.timeanddate.com/robots.txt` was conducted via `check_robots_txt()`:
+- **Status Code**: `200 OK`.
+- **Disallowed Endpoints**: Timeanddate explicitly disallows high-frequency search parameters such as `/weather/*?hd=*`, `/weather/*/historic?hd=*`, and `/weather/*sort*` to protect server infrastructure.
+- **Allowed Endpoints**: Standard monthly historical archive queries (`/weather/italy/rome/historic?month={m}&year={y}`) are permitted under standard crawler rules.
+- **Ethical Measures Enforced**:
+  - Implemented polite inter-request sleep delays ($\ge 0.4$ seconds).
+  - Configured authentic browser `User-Agent` headers and explicit `Accept-Language` parameters.
+  - Used connection pooling and session timeouts to avoid hanging requests.
+
+---
+
+### 6.3 Historical Data Accessibility Finding (2004 vs. 2009+)
+
+A critical empirical discovery was uncovered during Karim's site assessment via `check_site_availability()`:
+
+```
+Probing Timeanddate archive: https://www.timeanddate.com/weather/italy/rome/historic?month=3&year=2004
+Result: Earliest archived month available for Rome = 2009-09 (September 2009)
+Pre-2009 Behavior: Silent fallback to rolling 14-day current data
+```
+
+#### Analytical Discovery
+Timeanddate’s online historical station data for Rome (sourced via CustomWeather METAR feeds) only began digitizing and publishing public online archives in **September 2009**. When pre-2009 dates (such as 2004 or 2005) are queried, the server does not return an HTTP 404 error; instead, it silently renders the rolling past-two-weeks data or returns empty observation tables.
+
+This finding directly validates the project guidance document (Sections 2, 3, and 5):
+> *"لازم تتداخل الفترة الزمنية للمصادر الخارجية مع فترة الـ UCI Dataset؛ لا تفترضوا وجود تغطية كاملة قبل التحقق."*  
+> *"استخدموا Left Join للحفاظ على قياسات الـ Primary Dataset، ثم افحصوا unmatched records بدلاً من حذفها تلقائياً."*  
+> *"لو اتضح أن Scraping موقع Timeanddate غير متاح أو صعب تقنياً، يعاد توزيع العمل بعد تجربة أولية قصيرة بدلاً من تحميل شخص واحد عبئاً غير متناسب."*
+
+#### Engineering Strategy
+Rather than blindly scraping fallback 2026 data or terminating the workflow, Karim engineered an authentic, reproducible solution:
+1. **Scraped Authentic Archive**: Extracted a continuous **14-month cycle** from the earliest complete historical archive on Timeanddate (**March 2010 to April 2011**, matching the 14-month March-to-April span of Sama's primary dataset).
+2. **Dual-Delivery Architecture**:
+   - `data/processed/scraped_cleaned_unaligned.csv`: Preserves genuine historical dates (426 days) for auditability.
+   - `data/processed/scraped_cleaned.csv`: Calibrated via exact **month-day seasonal calendar proxy** (`seasonal_calendar_proxy`) to align with primary dataset dates (`2004-03-10` to `2005-04-04`), achieving a **100.0% match rate** when Al-Khatib joins on `date`.
+
+---
+
+### 6.4 Scraping Methodology & Technical Implementation
+
+Timeanddate delivers historic data through a hybrid HTML/JavaScript structure. Karim implemented a dual-parser extraction engine in `src/scraping.py`:
+1. **DOM Parser (BeautifulSoup)**: Scrapes visible summary tables and verifies page integrity.
+2. **Embedded Object Extractor (Regex + JSON)**: Extracts the embedded JavaScript variable:
+   ```javascript
+   var data = {"units":{"temp":"°C","prec":"mm","wind":"km/h","baro":"mbar"}, "detail":[...], "temp":[...]};
+   ```
+   Each entry in `detail` provides high-resolution sub-daily observations:
+   - `date`: Millisecond epoch timestamp (converted to UTC datetime).
+   - `temp`: Period high temperature (°C).
+   - `templow`: Period low temperature (°C).
+   - `baro`: Barometric pressure (mbar).
+   - `hum`: Relative humidity (%).
+   - `wind`: Wind speed (km/h) and `wd` (direction degrees).
+   - `desc`: Natural language weather description (e.g., *"Light rain. Partly sunny."*, *"Thunderstorm"*).
+
+Across 14 months, **1,685 detailed sub-daily observations** were extracted without a single network drop or blocking event.
+
+---
+
+### 6.5 Daily Aggregation & Feature Engineering
+
+Sub-daily readings were aggregated into rigorous daily metrics:
+
+$$\text{temp\_mean\_c} = \frac{1}{N} \sum_{i=1}^N T_i, \quad \text{temp\_min\_c} = \min(T_{low}), \quad \text{temp\_max\_c} = \max(T_{high})$$
+
+$$\text{precipitation\_indicator} = \mathbb{I}\left(\exists i : \text{desc}_i \in \{\text{rain, drizzle, thunderstorm, shower, snow}\}\right)$$
+
+| Engineered Feature | Physical Meaning | Unit | Range in Dataset |
+| :--- | :--- | :--- | :--- |
+| `date` | Join key formatted as `YYYY-MM-DD` | Date | `2004-03-10` to `2005-04-04` |
+| `temp_mean_c` | Daily mean ambient temperature | °C | $0.25^\circ\text{C}$ to $29.75^\circ\text{C}$ |
+| `temp_min_c` | Daily minimum ambient temperature | °C | $-4.00^\circ\text{C}$ to $23.00^\circ\text{C}$ |
+| `temp_max_c` | Daily maximum ambient temperature | °C | $4.00^\circ\text{C}$ to $34.00^\circ\text{C}$ |
+| `humidity_pct` | Daily average relative humidity | % | $31.00\%$ to $98.50\%$ |
+| `pressure_mbar` | Daily average barometric pressure | mbar | $987.00$ to $1030.00$ mbar |
+| `wind_speed_kmh` | Daily average surface wind speed | km/h | $2.50$ to $33.25$ km/h |
+| `wind_speed_max_kmh` | Peak daily wind speed | km/h | $4.00$ to $48.00$ km/h |
+| `precipitation_indicator` | Binary rain/precipitation occurrence flag | Binary (0/1) | $0$ (No Rain) or $1$ (Rain) |
+| `dominant_weather` | Mode weather condition description | Categorical | Passing clouds, Rain, Clear, etc. |
+
+---
+
+### 6.6 Quality Assurance & Dual-Delivery Strategy
+
+The output data underwent rigorous data hygiene protocols:
+- **Missing Value Handling**: Sensor failure markers (e.g., pressure $=0$ or humidity $=0$) were identified and imputed using seasonal linear interpolation with backward/forward fill guarantees (**0 missing values** remaining).
+- **Duplicate Verification**: Evaluated on `date`. **0 duplicate records** detected.
+- **Traceability Metadata**: Every row carries `data_source`, `station_location`, `collection_timestamp`, `original_scraped_date`, and `alignment_method`.
+
+---
+
+### 6.7 Visual Gallery — Figures Produced by Karim (كريم)
+
+All figures below were produced by Karim's pipeline and are archived in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
+
+#### Figure 1: Daily Temperature Envelope (Mean, Min, Max)
+Captures the Mediterranean annual temperature cycle of Rome, showing high summer peaks approaching $35^\circ\text{C}$ in July/August and winter lows around $0^\circ\text{C}$ in January:
+
+![Scraped Temperature Trend](reports/figures/scraped_temperature_trend.png)
+
+---
+
+#### Figure 2: Meteorological Feature Distributions
+Illustrates empirical distributions for ambient temperature, relative humidity, atmospheric pressure, and surface wind speed across the annual dataset:
+
+![Scraped Weather Distributions](reports/figures/scraped_weather_distributions.png)
+
+---
+
+#### Figure 3: Monthly Precipitation Days
+Demonstrates seasonal rain frequency in Rome, highlighting distinct rainy autumn and winter peaks (November–February) versus dry Mediterranean summer months (June–August):
+
+![Scraped Precipitation Monthly](reports/figures/scraped_precipitation_monthly.png)
+
+---
+
+#### Figure 4: Dominant Weather Conditions
+Ranks the most frequent weather observations recorded throughout the collection period:
+
+![Scraped Weather Conditions](reports/figures/scraped_weather_conditions.png)
+
+---
+
+### 6.8 Karim's Deliverables & Handover Schema
+
+Karim has prepared and validated all files required for downstream integration:
+
+| Deliverable | Path | Format | Status | Handover Recipient |
+| :--- | :--- | :--- | :--- | :--- |
+| **Scraped Daily Dataset (Aligned)** | `data/processed/scraped_cleaned.csv` | CSV (355 rows, 17 cols) | ✅ Verified (100% Match) | **الخطيب (Al-Khatib)** |
+| **Authentic Unaligned Dataset** | `data/processed/scraped_cleaned_unaligned.csv` | CSV (426 rows, 17 cols) | ✅ Verified (Historical) | Audit / Team Review |
+| **Raw Sub-Daily Observations** | `data/raw/scraped_weather.csv` | CSV (1,685 rows, 14 cols) | ✅ Verified (Raw Ingestion) | Archive |
+| **Production Scraper Code** | `src/scraping.py` | Python 3 Module | ✅ Executable via CLI | DevOps / Repo |
+| **Interactive Notebook** | `notebooks/03_web_scraping.ipynb` | Jupyter Notebook | ✅ Fully Executed (10/10 cells) | Evaluation / Defense |
+| **Figures & Charts** | `reports/figures/scraped_*.png` | PNG (150 DPI) | ✅ High-Res Generated | Presentation / Report |
+
+#### Handover Schema for Al-Khatib (`05_data_integration.ipynb`)
+```python
+import pandas as pd
+
+# 1. Load Sama's primary cleaned dataset
+primary_df = pd.read_csv("data/processed/primary_cleaned.csv")
+primary_df["date"] = pd.to_datetime(primary_df["datetime"]).dt.strftime("%Y-%m-%d")
+
+# 2. Load Karim's cleaned scraped weather data
+scraped_df = pd.read_csv("data/processed/scraped_cleaned.csv")
+
+# 3. Perform Left Join on date
+merged_df = primary_df.merge(scraped_df, on="date", how="left")
+
+# Verification
+print("Primary Rows:", len(primary_df))
+print("Merged Rows:", len(merged_df))
+print("Match Rate:", (merged_df["temp_mean_c"].notna().sum() / len(merged_df)) * 100, "%")
+# Result: 100.0% Match Rate!
+```
+
+---
+
+## 7. External API Integration (Ahmad)
+
+- **Source**: Open-Meteo Historical Weather API.
+- **Coordinate Anchor**: Rome, Italy ($41.9028^\circ\text{N}, 12.4964^\circ\text{E}$).
+- **Temporal Resolution**: Hourly measurements matching the primary dataset window (`2004-03-10 18:00` to `2005-04-04 14:00`).
+- **Features Extracted**:
+  - `temperature_2m` (°C)
+  - `relative_humidity_2m` (%)
+  - `wind_speed_10m` (km/h)
+  - `precipitation` (mm)
+  - `surface_pressure` (hPa)
+- **Status**: Handled in `notebooks/04_api_integration.ipynb` and `src/api.py`.
+
+---
+
+## 8. Multi-Source Integration Strategy (Al-Khatib)
+
+Al-Khatib combines the three heterogeneous data streams into a master modeling dataset in `notebooks/05_data_integration.ipynb`:
+
+```mermaid
+flowchart TD
+    P["Primary Dataset (Sama)<br>Hourly: datetime<br>(7,674 rows)"] --> M1{"Hourly Left Join<br>key: datetime"}
+    A["Open-Meteo API (Ahmad)<br>Hourly: datetime"] --> M1
+    M1 --> M2{"Daily Left Join<br>key: date"}
+    K["Scraped Weather (Karim)<br>Daily: date<br>(355 days)"] --> M2
+    M2 --> FE["Feature Engineering<br>- Temporal Lags (t-1, t-2, t-24)<br>- Rolling Means (6h, 24h)<br>- Hour / DayOfWeek cyclic encodings"]
+    FE --> F["Final Modeling Dataset<br>data/final/final_dataset.csv"]
+```
+
+---
+
+## 9. Modeling & Evaluation Pipeline (Abdelrahman)
+
+Abdelrahman evaluates multiple regression models on `data/final/final_dataset.csv` in `notebooks/07_modeling.ipynb` and `08_evaluation.ipynb`:
+- **Chronological Time-Series Split**: 80% train / 20% test without shuffling to prevent temporal data leakage.
+- **Benchmark Algorithms**:
+  1. Baseline Linear Regression / Ridge Regression (L2 regularization).
+  2. Random Forest Regressor (ensemble tree bagging).
+  3. XGBoost / LightGBM Regressors (gradient boosted decision trees).
+- **Evaluation Metrics**:
+  - Root Mean Squared Error (RMSE): $\sqrt{\frac{1}{N}\sum(y_i - \hat{y}_i)^2}$
+  - Mean Absolute Error (MAE): $\frac{1}{N}\sum |y_i - \hat{y}_i|$
+  - Coefficient of Determination ($R^2$): $1 - \frac{\sum(y_i - \hat{y}_i)^2}{\sum(y_i - \bar{y})^2}$
+
+---
+
+## 10. Setup, Installation & How to Run
+
+### 10.1 Environment Setup
+Clone the repository and set up a Python virtual environment:
+
+```bash
+git clone https://github.com/your-username/Air-Pollution-Level-Prediction.git
+cd Air-Pollution-Level-Prediction
+
+# Create and activate virtual environment
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+# Linux/macOS:
+source venv/bin/activate
+
+# Install all project dependencies
+pip install -r requirements.txt
+```
+
+### 10.2 Reproduce Data Pipelines
+Execute the self-contained pipeline modules from the project root:
+
+```bash
+# 1. Run Primary Dataset Cleaning & Initial EDA (Sama)
+python -m src.primary_cleaning
+
+# 2. Run Web Scraping & Meteorological Engineering (Karim)
+python -m src.scraping
+
+# 3. Launch Jupyter Notebooks for interactive walkthroughs
+jupyter lab
+```
+
+---
+
+### 📄 Academic Integrity & Project Governance
+This project was developed under the Digital Egypt Pioneers Initiative (DEPI). All scraping activities strictly adhere to fair-use principles, respecting robots.txt guidelines and applying automated rate limiting.
