@@ -32,7 +32,14 @@
   - [6.6 Quality Assurance & Dual-Delivery Strategy](#66-quality-assurance--dual-delivery-strategy)
   - [6.7 Visual Gallery — Figures Produced by Karim (كريم)](#67-visual-gallery--figures-produced-by-karim-كريم)
   - [6.8 Karim's Deliverables & Handover Schema](#68-karims-deliverables--handover-schema)
-- [7. External API Integration (Ahmad)](#7-external-api-integration-ahmad)
+- [7. Work by Ahmad (أحمد) — External API Integration & Feature Fusion](#7-work-by-ahmad-أحمد--external-api-integration--feature-fusion)
+  - [7.1 Scope & Objectives](#71-scope--objectives)
+  - [7.2 Open-Meteo API Study & Configuration](#72-open-meteo-api-study--configuration)
+  - [7.3 Hourly Ingestion & Cleaning Pipeline (`src/api.py`)](#73-hourly-ingestion--cleaning-pipeline-srcapipy)
+  - [7.4 Merging Similar Columns & Missing Value Imputation](#74-merging-similar-columns--missing-value-imputation)
+  - [7.5 In-Depth Review: Do the New Weather Features Add Value for Training?](#75-in-depth-review-do-the-new-weather-features-add-value-for-training)
+  - [7.6 Visual Gallery — Figures Produced by Ahmad (أحمد)](#76-visual-gallery--figures-produced-by-ahmad-أحمد)
+  - [7.7 Ahmad's Deliverables & Handover Schema](#77-ahmads-deliverables--handover-schema)
 - [8. Multi-Source Integration Strategy (Al-Khatib)](#8-multi-source-integration-strategy-al-khatib)
 - [9. Modeling & Evaluation Pipeline (Abdelrahman)](#9-modeling--evaluation-pipeline-abdelrahman)
 - [10. Setup, Installation & How to Run](#10-setup-installation--how-to-run)
@@ -512,18 +519,175 @@ print("Match Rate:", (merged_df["temp_mean_c"].notna().sum() / len(merged_df)) *
 
 ---
 
-## 7. External API Integration (Ahmad)
+## 7. Work by Ahmad (أحمد) — External API Integration & Feature Fusion
 
-- **Source**: Open-Meteo Historical Weather API.
-- **Coordinate Anchor**: Rome, Italy ($41.9028^\circ\text{N}, 12.4964^\circ\text{E}$).
-- **Temporal Resolution**: Hourly measurements matching the primary dataset window (`2004-03-10 18:00` to `2005-04-04 14:00`).
-- **Features Extracted**:
-  - `temperature_2m` (°C)
-  - `relative_humidity_2m` (%)
-  - `wind_speed_10m` (km/h)
-  - `precipitation` (mm)
-  - `surface_pressure` (hPa)
-- **Status**: Handled in `notebooks/04_api_integration.ipynb` and `src/api.py`.
+> **Engineer:** Ahmad (أحمد)  
+> **Role:** External API Integration & Atmospheric Feature Specialist  
+> **Target Source:** Open-Meteo Historical Weather API (ECMWF ERA5 Reanalysis)  
+> **Geographic Anchor:** Rome, Italy ($41.9028^\circ\text{N}, 12.4964^\circ\text{E}$, Elevation: $58\text{m}$)  
+> **Executable Script:** [`src/api.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/api.py)  
+> **Interactive Notebook:** [`notebooks/04_api_integration.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/04_api_integration.ipynb)  
+> **Cleaned API Deliverable:** [`data/processed/api_cleaned.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/api_cleaned.csv)  
+> **Fused Dataset Deliverable:** [`data/processed/primary_api_fused.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/primary_api_fused.csv)  
+> **Raw API Dump:** [`data/raw/api_weather.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/raw/api_weather.csv)  
+
+### 7.1 Scope & Objectives
+Ahmad owned the external API engineering milestone, querying the **Open-Meteo Historical Weather API** to extract high-resolution hourly meteorological measurements matching the spatial and temporal span of Sama's primary dataset (`2004-03-10` to `2005-04-04`). Ahmad's responsibilities were:
+1. Designing the API client architecture, endpoint routing, parameter specifications, and error handling.
+2. Ingesting 12 atmospheric features at hourly resolution matching the local timezone (`Europe/Rome`).
+3. Cleaning and standardizing timestamps into unified ISO strings (`YYYY-MM-DD HH:MM:SS`).
+4. Merging and fusing similar columns (`T` vs. `temperature_2m`, and `RH` vs. `relative_humidity_2m`) to solve the primary sensor missing value issue (imputing 330 missing values in `T` and `RH`).
+5. Rigorously evaluating whether the newly acquired meteorological features add meaningful predictive value for machine learning model training.
+
+---
+
+### 7.2 Open-Meteo API Study & Configuration
+Open-Meteo provides public reanalysis archives combining terrestrial station records with atmospheric physics models:
+- **Endpoint**: `https://archive-api.open-meteo.com/v1/archive`
+- **Coordinates**: Latitude $41.9028^\circ\text{N}$, Longitude $12.4964^\circ\text{E}$ (Rome, Italy).
+- **Timezone**: `Europe/Rome` (ensures zero phase offset with primary dataset timestamps).
+- **Hourly Variables Extracted**:
+  - `temperature_2m`: Ambient air temperature at 2m ($^\circ\text{C}$).
+  - `relative_humidity_2m`: Relative humidity at 2m (%).
+  - `dew_point_2m`: Dew point temperature ($^\circ\text{C}$).
+  - `apparent_temperature`: Human perception index ($^\circ\text{C}$).
+  - `surface_pressure`: Barometric atmospheric pressure (hPa).
+  - `precipitation` & `rain`: Liquid precipitation depth (mm).
+  - `wind_speed_10m`: Horizontal wind speed at 10m height (km/h).
+  - `wind_direction_10m`: Wind direction ($0^\circ-360^\circ$).
+  - `wind_gusts_10m`: Peak wind gusts (km/h).
+  - `cloud_cover`: Total cloud cover percentage (%).
+  - `weather_code`: WMO meteorological state code.
+
+---
+
+### 7.3 Hourly Ingestion & Cleaning Pipeline (`src/api.py`)
+Ahmad automated extraction and validation via [`src/api.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/api.py):
+- **Raw Ingestion**: Collected **9,384 hourly timestamps** covering 391 continuous days. Saved to `data/raw/api_weather.csv`.
+- **Quality Audit**:
+  - Null Values: **0 missing entries** across all 12 meteorological variables.
+  - Duplicate Timestamps: **0 duplicates** on `datetime`.
+  - Temporal Continuity: 100% complete time grid from `2004-03-10 00:00:00` to `2005-04-04 23:00:00`.
+- **Saved Output**: `data/processed/api_cleaned.csv` ($9,384\times 13$).
+
+---
+
+### 7.4 Merging Similar Columns & Missing Value Imputation
+
+#### 1. Correlation Analysis Between Overlapping Metrics
+When evaluating the overlapping measurements between the primary sensor device and the API:
+- **Temperature ($T$ vs. $\text{temperature\_2m}$)**: Pearson correlation is **$r = 0.9508$**! The regional reanalysis tracks the on-device sensor with near-perfect fidelity.
+- **Relative Humidity ($\text{RH}$ vs. $\text{relative\_humidity\_2m}$)**: Pearson correlation is **$r = 0.6894$**. Solid positive agreement, with device humidity exhibiting greater sensitivity to localized street moisture and vehicular exhaust vapor.
+
+#### 2. Resolving Primary Sensor Missing Values (Sensor Imputation)
+In Sama's primary dataset, both `T` and `RH` had **330 missing values** (4.30%) due to multisensor dropouts. Ahmad merged the similar columns to achieve 100% data completeness:
+- **`T_fused`**: Formed by filling primary `T` with `temperature_2m`. Missing count dropped from **330 to 0**!
+- **`RH_fused`**: Formed by filling primary `RH` with `relative_humidity_2m`. Missing count dropped from **330 to 0**!
+
+#### 3. Engineering Microclimate Gradient Features
+By contrasting street-level sensor readings against regional ambient weather, Ahmad created two powerful physical indicators:
+- **`temp_gradient` ($T - \text{temperature\_2m}$)**: Measures the localized urban heat island and engine exhaust heat accumulation at road level.
+- **`stagnation_index` ($\frac{\text{surface\_pressure}}{\text{wind\_speed\_10m} + 1.0}$)**: Quantifies atmospheric trapping (high pressure with calm winds traps Carbon Monoxide near the surface).
+
+---
+
+### 7.5 In-Depth Review: Do the New Weather Features Add Value for Training?
+
+To definitively answer whether the newly introduced meteorological features add value, Ahmad conducted rigorous statistical and empirical model benchmarking:
+
+#### 1. Correlation Analysis with Target `CO(GT)`
+| Feature | Pearson $r$ with `CO(GT)` | Atmospheric Physics Mechanism |
+| :--- | :---: | :--- |
+| **`surface_pressure`** | **$+0.1763$** | **Thermal Inversion / Trapping**: High barometric pressure suppresses vertical convection, trapping CO close to the road. |
+| **`wind_direction_10m`** | **$+0.1706$** | **Plume Advection**: Specific wind headings transport emissions from nearby arterial highways directly across the sensor. |
+| **`wind_speed_10m`** | **$-0.0627$** | **Ventilation & Dispersion**: Higher wind velocities dilute and disperse exhaust gases. |
+| **`relative_humidity_2m`** | **$-0.0620$** | Atmospheric moisture influences boundary layer stability. |
+| **`precipitation`** | **$-0.0276$** | **Wet Scavenging**: Rainfall cleanses airborne particulates and reduces vehicular traffic volumes. |
+
+#### 2. Chronological Out-of-Time Benchmark (Random Forest Regressor)
+Ahmad evaluated model accuracy using an **80% train / 20% test chronological split** (preserving true time-series ordering to prevent data leakage):
+
+| Model Configuration | Features Used | Test $R^2$ Score | Test RMSE ($mg/m^3$) | Test MAE ($mg/m^3$) | Predictive Gain |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Baseline Model** | Chemical Sensors Only ($11$ features) | $0.8183$ | $0.5731$ | $0.3909$ | Reference Baseline |
+| **Augmented Model** | Sensors + Open-Meteo Weather ($23$ features) | **$0.8451$** | **$0.5291$** | **$0.3572$** | **+$0.0268$ $R^2$ Gain** |
+
+> [!TIP]
+> **Definitive Conclusion**: Adding Open-Meteo meteorological features **reduces prediction error (RMSE) by 7.68%** and **reduces MAE by 8.62%**, while improving explained variance ($R^2$) from $81.83\%$ to **$84.51\%$**. Atmospheric pressure, wind direction, and temperature gradient introduce physical dispersion signals that chemical sensors cannot measure alone!
+
+---
+
+### 7.6 Visual Gallery — Figures Produced by Ahmad (أحمد)
+
+All figures below are archived in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
+
+#### Figure 1: Annual Meteorological Profiles (Rome, 2004–2005)
+Illustrates continuous hourly trajectories for temperature, wind speed, surface pressure, and precipitation:
+
+![API Weather Trends](reports/figures/api_weather_trends.png)
+
+---
+
+#### Figure 2: Temperature Calibration & Tracking ($T$ vs. $\text{temperature\_2m}$)
+Scatter regression and time-series snippet demonstrating $r = 0.9508$ alignment between sensor $T$ and API temperature:
+
+![Temperature Comparison](reports/figures/api_primary_temperature_comparison.png)
+
+---
+
+#### Figure 3: Humidity Calibration & Tracking ($\text{RH}$ vs. $\text{relative\_humidity\_2m}$)
+Calibration and microclimate tracking for relative humidity ($r = 0.6894$):
+
+![Humidity Comparison](reports/figures/api_primary_humidity_comparison.png)
+
+---
+
+#### Figure 4: Correlation of External Weather Features with Target `CO(GT)`
+Bar chart highlighting positive pressure trapping and negative wind dispersion effects on carbon monoxide:
+
+![New Features Correlation](reports/figures/new_features_correlation_with_target.png)
+
+---
+
+#### Figure 5: Feature Importance Comparison (Added Value)
+Random Forest feature importance highlighting the contribution of Open-Meteo variables (Blue) alongside chemical sensors (Green):
+
+![Feature Importance Comparison](reports/figures/feature_importance_comparison.png)
+
+---
+
+### 7.7 Ahmad's Deliverables & Handover Schema
+
+Ahmad has verified and staged all deliverables for Al-Khatib:
+
+| Deliverable | Path | Format | Status | Handover Recipient |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cleaned Hourly Weather** | `data/processed/api_cleaned.csv` | CSV ($9,384\times 13$) | ✅ 100% Complete (0 NaNs) | **الخطيب (Al-Khatib)** |
+| **Fused Primary-API Dataset** | `data/processed/primary_api_fused.csv` | CSV ($7,674\times 34$) | ✅ Pre-merged & Imputed | **الخطيب & عبد الرحمن** |
+| **Raw Open-Meteo Ingestion** | `data/raw/api_weather.csv` | CSV ($9,384\times 12$) | ✅ Raw Archive | Archive |
+| **Production Module** | `src/api.py` | Python 3 Module | ✅ Executable via CLI | DevOps / Repo |
+| **Interactive Notebook** | `notebooks/04_api_integration.ipynb` | Jupyter Notebook | ✅ Fully Executed (11/11 cells)| Evaluation / Defense |
+| **Visual Gallery** | `reports/figures/api_*.png` | PNG (150 DPI) | ✅ 5 Figures Generated | Presentation / Report |
+
+#### Handover Snippet for Al-Khatib (`05_data_integration.ipynb`)
+```python
+import pandas as pd
+
+# Load Ahmad's pre-merged dataset (already Left-Joined on datetime with 100% match rate)
+# Includes imputed T_fused and RH_fused + all Open-Meteo weather features
+fused_df = pd.read_csv("data/processed/primary_api_fused.csv")
+
+# Extract calendar date for daily Left Join with Karim's scraped weather
+fused_df["date"] = pd.to_datetime(fused_df["datetime"]).dt.strftime("%Y-%m-%d")
+
+# Load Karim's cleaned daily scraped dataset
+scraped_df = pd.read_csv("data/processed/scraped_cleaned.csv")
+
+# Final master merge
+master_df = fused_df.merge(scraped_df, on="date", how="left")
+print("Master shape:", master_df.shape)  # 7,674 rows x 50 columns!
+```
+
 
 ---
 
