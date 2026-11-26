@@ -40,7 +40,14 @@
   - [7.5 In-Depth Review: Do the New Weather Features Add Value for Training?](#75-in-depth-review-do-the-new-weather-features-add-value-for-training)
   - [7.6 Visual Gallery — Figures Produced by Ahmad (أحمد)](#76-visual-gallery--figures-produced-by-ahmad-أحمد)
   - [7.7 Ahmad's Deliverables & Handover Schema](#77-ahmads-deliverables--handover-schema)
-- [8. Multi-Source Integration Strategy (Al-Khatib)](#8-multi-source-integration-strategy-al-khatib)
+- [8. Work by Al-Khatib (الخطيب) — Multi-Source Data Integration & Feature Engineering](#8-work-by-al-khatib-الخطيب--multi-source-data-integration--feature-engineering)
+  - [8.1 Scope & Objectives](#81-scope--objectives)
+  - [8.2 Multi-Source Join Architecture & Match Audit](#82-multi-source-join-architecture--match-audit)
+  - [8.3 Missing Value Governance & Anti-Leakage Rules](#83-missing-value-governance--anti-leakage-rules)
+  - [8.4 Feature Engineering Catalog (69 Final Columns)](#84-feature-engineering-catalog-69-final-columns)
+  - [8.5 Three-Stage Chronological Benchmark Results](#85-three-stage-chronological-benchmark-results)
+  - [8.6 Visual Gallery — Figures Produced by Al-Khatib (الخطيب)](#86-visual-gallery--figures-produced-by-al-khatib-الخطيب)
+  - [8.7 Al-Khatib's Deliverables & Handover to Abdelrahman](#87-al-khatibs-deliverables--handover-to-abdelrahman)
 - [9. Modeling & Evaluation Pipeline (Abdelrahman)](#9-modeling--evaluation-pipeline-abdelrahman)
 - [10. Setup, Installation & How to Run](#10-setup-installation--how-to-run)
 
@@ -115,10 +122,12 @@ Air-Pollution-Level-Prediction/
 │   │   ├── missing_values_report.csv        # Detailed missing value audit per feature
 │   │   ├── scraped_cleaned.csv              # Cleaned daily weather by Karim (355 days, aligned for Left Join)
 │   │   ├── scraped_cleaned_unaligned.csv    # Authentic historical daily weather (426 days, 2010-2011)
-│   │   └── api_cleaned.csv                  # Cleaned hourly Open-Meteo meteorological features
+│   │   ├── api_cleaned.csv                  # Cleaned hourly Open-Meteo meteorological features (Ahmad)
+│   │   └── primary_api_fused.csv            # Primary + API pre-merged & fused dataset (Ahmad)
 │   │
 │   └── final/
-│       └── final_dataset.csv                # Master multi-source dataset ready for modeling
+│       ├── final_dataset.csv                # Master multi-source dataset ready for modeling (7,674 x 69, Al-Khatib)
+│       └── integration_audit_report.json    # Automated join, anti-leakage & benchmark audit (Al-Khatib)
 │
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb          # Exploration of sensor responses, missing values & outliers (Sama)
@@ -147,7 +156,16 @@ Air-Pollution-Level-Prediction/
 │   │   ├── scraped_temperature_trend.png    # Scraped daily temperature profile (Mean/Min/Max) (Karim)
 │   │   ├── scraped_weather_distributions.png# Histograms of scraped weather features (Karim)
 │   │   ├── scraped_precipitation_monthly.png# Monthly precipitation days in Rome (Karim)
-│   │   └── scraped_weather_conditions.png   # Dominant weather conditions frequency (Karim)
+│   │   ├── scraped_weather_conditions.png   # Dominant weather conditions frequency (Karim)
+│   │   ├── api_weather_trends.png           # Annual hourly API weather profiles (Ahmad)
+│   │   ├── api_primary_temperature_comparison.png # Primary T vs. API temperature calibration (Ahmad)
+│   │   ├── api_primary_humidity_comparison.png    # Primary RH vs. API humidity calibration (Ahmad)
+│   │   ├── new_features_correlation_with_target.png # API feature correlations with CO(GT) (Ahmad)
+│   │   ├── feature_importance_comparison.png      # Baseline vs. API feature importances (Ahmad)
+│   │   ├── integration_match_audit.png      # Left join match rates & missingness audit (Al-Khatib)
+│   │   ├── temporal_co_patterns.png         # Diurnal rush-hour & weekly CO(GT) patterns (Al-Khatib)
+│   │   ├── engineered_features_correlation.png    # Top engineered feature correlations (Al-Khatib)
+│   │   └── integration_benchmark_comparison.png   # 3-stage chronological benchmark (Al-Khatib)
 │   └── final_report.pdf                     # Final comprehensive technical report
 │
 ├── presentation/
@@ -691,18 +709,130 @@ print("Master shape:", master_df.shape)  # 7,674 rows x 50 columns!
 
 ---
 
-## 8. Multi-Source Integration Strategy (Al-Khatib)
+## 8. Work by Al-Khatib (الخطيب) — Multi-Source Data Integration & Feature Engineering
 
-Al-Khatib combines the three heterogeneous data streams into a master modeling dataset in `notebooks/05_data_integration.ipynb`:
+> **Engineer:** Al-Khatib (الخطيب)  
+> **Role:** Data Integration & Feature Engineering Specialist  
+> **Inputs:** `primary_cleaned.csv` (Sama), `api_cleaned.csv` (Ahmad), `scraped_cleaned.csv` (Karim)  
+> **Executable Script:** [`src/integration.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/integration.py)  
+> **Interactive Notebook:** [`notebooks/05_data_integration.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/05_data_integration.ipynb)  
+> **Master Deliverable:** [`data/final/final_dataset.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/final/final_dataset.csv) *(7,674 rows × 69 columns)*  
+> **Audit Report:** [`data/final/integration_audit_report.json`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/final/integration_audit_report.json)
+
+### 8.1 Scope & Objectives
+Al-Khatib unified all three cleaned data streams into a single, leak-free, model-ready master dataset (`data/final/final_dataset.csv`):
+1. Standardized join keys across all three sources (`datetime` at hourly resolution and `date` at daily resolution) and verified zero duplicate keys prior to merging.
+2. Computed causal past-only rolling and lag meteorological features on the gap-free 9,384-hour API grid *before* joining, preventing rolling windows from shifting across the 187 time gaps in `primary_cleaned.csv`.
+3. Executed two consecutive Left Joins preserving 100% of Sama's 7,674 primary measurements with zero row multiplication and zero unmatched records.
+4. Enforced strict missing-value governance and programmatic anti-leakage assertions.
+5. Benchmarked the integrated feature set across three chronological stages using train-only imputation inside an `sklearn.pipeline.Pipeline`.
+
+---
+
+### 8.2 Multi-Source Join Architecture & Match Audit
 
 ```mermaid
 flowchart TD
-    P["Primary Dataset (Sama)<br>Hourly: datetime<br>(7,674 rows)"] --> M1{"Hourly Left Join<br>key: datetime"}
-    A["Open-Meteo API (Ahmad)<br>Hourly: datetime"] --> M1
-    M1 --> M2{"Daily Left Join<br>key: date"}
-    K["Scraped Weather (Karim)<br>Daily: date<br>(355 days)"] --> M2
-    M2 --> FE["Feature Engineering<br>- Temporal Lags (t-1, t-2, t-24)<br>- Rolling Means (6h, 24h)<br>- Hour / DayOfWeek cyclic encodings"]
-    FE --> F["Final Modeling Dataset<br>data/final/final_dataset.csv"]
+    P["Primary Dataset (Sama)<br>Hourly: datetime<br>(7,674 rows, NMHC dropped)"] --> M1{"Stage 1: Hourly Left Join<br>key: datetime (1:1)<br>100.00% Match"}
+    A["Open-Meteo API (Ahmad)<br>Gap-free 9,384h Grid<br>+ Pre-Join Causal Lags & Wind Vectors"] --> M1
+    M1 --> M2{"Stage 2: Daily Left Join<br>key: date (N:1)<br>100.00% Match"}
+    K["Scraped Weather (Karim)<br>355 Daily Summaries<br>(daily_* prefix)"] --> M2
+    M2 --> FE["Cross-Source Fusion & Temporal Features<br>- T_fused, RH_fused, gradients<br>- hour/dow/month sin & cos, rush hour<br>- stagnation_index, diurnal range"]
+    FE --> VAL["Automated Validation & Anti-Leakage Gate<br>0 Target Nulls | 0 Duplicates | 0 Merge NaNs"]
+    VAL --> F["Master Modeling Dataset<br>data/final/final_dataset.csv<br>(7,674 rows x 69 columns)"]
+```
+
+| Join Stage | Left Table | Right Table | Join Key & Cardinality | Input Rows | Output Rows | Unmatched Rows | Match Rate |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Stage 1** | `primary_cleaned.csv` | `api_cleaned.csv` (+ causal lags) | `datetime` (`one_to_one`) | 7,674 | 7,674 | **0** | **100.00%** |
+| **Stage 2** | Stage 1 Output | `scraped_cleaned.csv` (`daily_*`) | `date` (`many_to_one`) | 7,674 | 7,674 | **0** | **100.00%** |
+
+---
+
+### 8.3 Missing Value Governance & Anti-Leakage Rules
+
+| Governance Rule | Decision Implemented in `src/integration.py` | Engineering Justification |
+| :--- | :--- | :--- |
+| **`NMHC(GT)` Removal** | Dropped from `final_dataset.csv`. | Had 6,784 / 7,674 (**88.40%**) missing values per Sama's audit; dropping avoids synthetic noise. |
+| **Raw `Date`, `Time` & `rain`** | Dropped redundant raw strings & duplicate `rain`. | `datetime` and `date` capture full chronology; total liquid depth is captured by `precipitation`. |
+| **Scraped Metadata Prose** | Excluded `alignment_note`, `collection_timestamp`, etc. | Provenance text belongs in `scraped_cleaned.csv`, not in ML modeling tables. |
+| **`T` & `RH` Sensor Gaps** | Fused into `T_fused`, `RH_fused` + `sensor_board_outage_flag`. | Resolves all **330** simultaneous outage NaNs using 100%-complete regional API measurements. |
+| **Chemical Sensor NaNs** | Retained `NaN` in 11 raw sensor columns + 2 gradients (330–416 rows). | Prevents train/test leakage and avoids replacing missing sensor readings with `0`; imputed train-only inside `Pipeline`. |
+| **Zero Target Leakage** | **Zero** lag, rolling, diff, or derived features from `CO(GT)`. | Enforced programmatically via `validate_final_dataset()`. |
+
+---
+
+### 8.4 Feature Engineering Catalog (69 Final Columns)
+
+- **Identifiers & Target (3)**: `datetime`, `date`, `CO(GT)` (target, 0 nulls).
+- **Primary Chemical & Microclimate Sensors (11)**: `PT08.S1(CO)`, `C6H6(GT)`, `PT08.S2(NMHC)`, `NOx(GT)`, `PT08.S3(NOx)`, `NO2(GT)`, `PT08.S4(NO2)`, `PT08.S5(O3)`, `T`, `RH`, `AH`.
+- **Hourly Open-Meteo API & Causal Weather Dynamics (23)**: Base meteorological readings (`temperature_2m`, `relative_humidity_2m`, `dew_point_2m`, `apparent_temperature`, `precipitation`, `surface_pressure`, `wind_speed_10m`, `wind_direction_10m`, `wind_gusts_10m`, `cloud_cover`, `weather_code`), plus pre-join causal windows (`wind_speed_10m_rolling_6h`, `wind_speed_10m_rolling_24h`, `precipitation_sum_6h`, `precipitation_sum_24h`, `surface_pressure_change_3h`, `surface_pressure_rolling_24h`, `temperature_2m_diff_1h`, `temperature_2m_rolling_24h`) and wind vectors (`wind_dir_sin`, `wind_dir_cos`, `wind_u`, `wind_v`).
+- **Daily Scraped Weather Context (10)**: `daily_temp_mean_c`, `daily_temp_min_c`, `daily_temp_max_c`, `daily_temp_range_c`, `daily_humidity_pct`, `daily_pressure_mbar`, `daily_wind_speed_kmh`, `daily_wind_speed_max_kmh`, `daily_precipitation_indicator`, `daily_dominant_weather`.
+- **Cross-Source Fusion & Physical Indices (8)**: `sensor_board_outage_flag`, `T_fused`, `RH_fused`, `temp_gradient`, `humidity_gradient`, `dew_point_spread`, `stagnation_index`, `is_raining`.
+- **Calendar & Cyclical Encodings (14)**: `year`, `month`, `day`, `hour`, `day_of_week`, `is_weekend`, `is_rush_hour` (hours 7–9 and 17–20, $r = +0.3888$ with `CO(GT)`), `season`, `hour_sin`, `hour_cos`, `dow_sin`, `dow_cos`, `month_sin`, `month_cos`.
+
+---
+
+### 8.5 Three-Stage Chronological Benchmark Results
+
+Evaluated on a strict chronological **80% train (6,139 rows) / 20% test (1,535 rows)** split using `Pipeline([SimpleImputer(strategy="median"), RandomForestRegressor(n_estimators=100, random_state=42)])`:
+
+| Integration Stage | Numeric Features | Test $R^2$ | Test RMSE ($mg/m^3$) | Test MAE ($mg/m^3$) | Gain vs. Stage 1 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Stage 1: Primary Sensors Only** | 11 | $0.8169$ | $0.5754$ | $0.3926$ | Baseline |
+| **Stage 2: Primary + Hourly API** | 22 | $0.8447$ | $0.5298$ | $0.3561$ | $+0.0278\ R^2$, $-7.92\%$ RMSE |
+| **Stage 3: Final Integrated & Engineered** | **65** | **$0.8664$** | **$0.4914$** | **$0.3302$** | **$+0.0495\ R^2$, $-14.60\%$ RMSE** |
+
+---
+
+### 8.6 Visual Gallery — Figures Produced by Al-Khatib (الخطيب)
+
+#### Figure 1: Left Join Coverage & Missingness Resolution Audit
+![Integration Match Audit](reports/figures/integration_match_audit.png)
+
+#### Figure 2: Diurnal Rush-Hour & Weekly `CO(GT)` Patterns
+![Temporal CO Patterns](reports/figures/temporal_co_patterns.png)
+
+#### Figure 3: Top Engineered & Exogenous Feature Correlations with `CO(GT)`
+![Engineered Features Correlation](reports/figures/engineered_features_correlation.png)
+
+#### Figure 4: Chronological Benchmark Across Integration Stages
+![Integration Benchmark Comparison](reports/figures/integration_benchmark_comparison.png)
+
+---
+
+### 8.7 Al-Khatib's Deliverables & Handover to Abdelrahman
+
+| Deliverable | Path | Format | Status | Recipient |
+| :--- | :--- | :--- | :---: | :--- |
+| **Master Final Dataset** | `data/final/final_dataset.csv` | CSV ($7,674 \times 69$) | ✅ Validated (0 leakage, 0 merge nulls) | **عبد الرحمن (Abdelrahman)** |
+| **Integration Audit Report** | `data/final/integration_audit_report.json` | JSON | ✅ Generated | Team / Defense |
+| **Integration Pipeline Module** | `src/integration.py` | Python 3 Module | ✅ CLI Executable (`python -m src.integration`) | Repo / CI |
+| **Interactive Notebook** | `notebooks/05_data_integration.ipynb` | Jupyter Notebook | ✅ Fully Executed (7/7 cells) | Evaluation |
+
+#### Starter Snippet for Abdelrahman (`06_final_eda.ipynb` & `07_modeling.ipynb`)
+```python
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+df = pd.read_csv("data/final/final_dataset.csv")  # Already chronologically sorted!
+split_idx = int(len(df) * 0.8)
+train_df, test_df = df.iloc[:split_idx], df.iloc[split_idx:]
+
+drop_cols = ["datetime", "date", "CO(GT)"]
+X_train, y_train = train_df.drop(columns=drop_cols), train_df["CO(GT)"]
+X_test, y_test = test_df.drop(columns=drop_cols), test_df["CO(GT)"]
+
+num_cols = X_train.select_dtypes(include="number").columns.tolist()
+cat_cols = ["daily_dominant_weather"]
+
+preprocessor = ColumnTransformer([
+    ("num", SimpleImputer(strategy="median"), num_cols),
+    ("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols),
+])
 ```
 
 ---
@@ -752,7 +882,13 @@ python -m src.primary_cleaning
 # 2. Run Web Scraping & Meteorological Engineering (Karim)
 python -m src.scraping
 
-# 3. Launch Jupyter Notebooks for interactive walkthroughs
+# 3. Run External API Integration & Feature Fusion (Ahmad)
+python -m src.api
+
+# 4. Run Multi-Source Integration & Feature Engineering (Al-Khatib)
+python -m src.integration
+
+# 5. Launch Jupyter Notebooks for interactive walkthroughs
 jupyter lab
 ```
 
