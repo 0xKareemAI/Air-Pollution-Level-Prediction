@@ -1,0 +1,295 @@
+{
+  "dataset_shape": [
+    7674,
+    69
+  ],
+  "train_rows": 6139,
+  "test_rows": 1535,
+  "train_range": "2004-03-10 18:00:00 -> 2005-01-29 06:00:00",
+  "test_range": "2005-01-29 07:00:00 -> 2005-04-04 14:00:00",
+  "num_numeric_features": 65,
+  "num_categorical_features": 1,
+  "best_model_name": "ExtraTrees (Tuned)",
+  "best_model_test_metrics": {
+    "mae": 0.2923,
+    "mse": 0.2065,
+    "rmse": 0.4544,
+    "r2": 0.8858
+  },
+  "tuning_summary": {
+    "tuned_families": [
+      "ExtraTrees",
+      "GradientBoosting"
+    ],
+    "best_model_name": "ExtraTrees (Tuned)",
+    "best_params": {
+      "model__n_estimators": 250,
+      "model__min_samples_split": 5,
+      "model__min_samples_leaf": 4,
+      "model__max_features": 1.0,
+      "model__max_depth": 14
+    },
+    "selection_criterion": "lowest 5-fold TimeSeriesSplit CV RMSE on training split"
+  },
+  "model_comparison": [
+    {
+      "model_name": "ExtraTrees (Tuned)",
+      "family": "ExtraTrees",
+      "is_tuned": true,
+      "cv_rmse_mean": 0.4991,
+      "cv_rmse_std": 0.2431,
+      "cv_r2_mean": 0.8695,
+      "mae": 0.2923,
+      "mse": 0.2065,
+      "rmse": 0.4544,
+      "r2": 0.8858
+    },
+    {
+      "model_name": "ExtraTrees",
+      "family": "ExtraTrees",
+      "is_tuned": false,
+      "cv_rmse_mean": 0.5013,
+      "cv_rmse_std": 0.2415,
+      "cv_r2_mean": 0.8676,
+      "mae": 0.2913,
+      "mse": 0.1975,
+      "rmse": 0.4445,
+      "r2": 0.8907
+    },
+    {
+      "model_name": "GradientBoosting",
+      "family": "GradientBoosting",
+      "is_tuned": false,
+      "cv_rmse_mean": 0.5312,
+      "cv_rmse_std": 0.2368,
+      "cv_r2_mean": 0.8553,
+      "mae": 0.3475,
+      "mse": 0.246,
+      "rmse": 0.496,
+      "r2": 0.8639
+    },
+    {
+      "model_name": "RandomForest",
+      "family": "RandomForest",
+      "is_tuned": false,
+      "cv_rmse_mean": 0.5313,
+      "cv_rmse_std": 0.2495,
+      "cv_r2_mean": 0.8534,
+      "mae": 0.322,
+      "mse": 0.2286,
+      "rmse": 0.4781,
+      "r2": 0.8735
+    },
+    {
+      "model_name": "GradientBoosting (Tuned)",
+      "family": "GradientBoosting",
+      "is_tuned": true,
+      "cv_rmse_mean": 0.5332,
+      "cv_rmse_std": 0.2382,
+      "cv_r2_mean": 0.853,
+      "mae": 0.3618,
+      "mse": 0.2547,
+      "rmse": 0.5047,
+      "r2": 0.8591
+    },
+    {
+      "model_name": "HistGradientBoosting",
+      "family": "HistGradientBoosting",
+      "is_tuned": false,
+      "cv_rmse_mean": 0.5353,
+      "cv_rmse_std": 0.2473,
+      "cv_r2_mean": 0.851,
+      "mae": 0.3258,
+      "mse": 0.2329,
+      "rmse": 0.4826,
+      "r2": 0.8711
+    },
+    {
+      "model_name": "Lasso",
+      "family": "Lasso",
+      "is_tuned": false,
+      "cv_rmse_mean": 0.5659,
+      "cv_rmse_std": 0.2233,
+      "cv_r2_mean": 0.8388,
+      "mae": 0.4377,
+      "mse": 0.331,
+      "rmse": 0.5753,
+      "r2": 0.8169
+    },
+    {
+      "model_name": "Ridge",
+      "family": "Ridge",
+      "is_tuned": false,
+      "cv_rmse_mean": 0.7177,
+      "cv_rmse_std": 0.2629,
+      "cv_r2_mean": 0.723,
+      "mae": 0.5056,
+      "mse": 0.3981,
+      "rmse": 0.6309,
+      "r2": 0.7798
+    },
+    {
+      "model_name": "LinearRegression",
+      "family": "LinearRegression",
+      "is_tuned": false,
+      "cv_rmse_mean": 0.7918,
+      "cv_rmse_std": 0.359,
+      "cv_r2_mean": 0.656,
+      "mae": 0.5074,
+      "mse": 0.4034,
+      "rmse": 0.6351,
+      "r2": 0.7769
+    }
+  ],
+  "regime_breakdown": [
+    {
+      "regime": "Rush Hour (7\u20139h, 17\u201320h)",
+      "count": 454,
+      "mae": 0.3439,
+      "mse": 0.2568,
+      "rmse": 0.5068,
+      "r2": 0.9042
+    },
+    {
+      "regime": "Non-Rush Hour",
+      "count": 1081,
+      "mae": 0.2707,
+      "mse": 0.1853,
+      "rmse": 0.4305,
+      "r2": 0.8328
+    },
+    {
+      "regime": "Weekday",
+      "count": 1079,
+      "mae": 0.2868,
+      "mse": 0.1932,
+      "rmse": 0.4395,
+      "r2": 0.9069
+    },
+    {
+      "regime": "Weekend",
+      "count": 456,
+      "mae": 0.3054,
+      "mse": 0.2378,
+      "rmse": 0.4877,
+      "r2": 0.738
+    },
+    {
+      "regime": "Sensor Normal (All Onboard OK)",
+      "count": 1459,
+      "mae": 0.2814,
+      "mse": 0.193,
+      "rmse": 0.4393,
+      "r2": 0.8861
+    },
+    {
+      "regime": "Sensor Outage (Weather Fallback)",
+      "count": 76,
+      "mae": 0.5027,
+      "mse": 0.4647,
+      "rmse": 0.6817,
+      "r2": 0.8515
+    },
+    {
+      "regime": "CO Low (< 1.5 mg/m\u00b3)",
+      "count": 661,
+      "mae": 0.2129,
+      "mse": 0.1177,
+      "rmse": 0.343,
+      "r2": -0.1134
+    },
+    {
+      "regime": "CO Moderate (1.5\u20133.5 mg/m\u00b3)",
+      "count": 661,
+      "mae": 0.2758,
+      "mse": 0.1793,
+      "rmse": 0.4234,
+      "r2": 0.3979
+    },
+    {
+      "regime": "CO High (>= 3.5 mg/m\u00b3)",
+      "count": 213,
+      "mae": 0.5901,
+      "mse": 0.5663,
+      "rmse": 0.7525,
+      "r2": 0.4351
+    }
+  ],
+  "top_15_permutation_importance": [
+    {
+      "feature": "PT08.S2(NMHC)",
+      "rmse_increase_mean": 0.27387,
+      "rmse_increase_std": 0.00899
+    },
+    {
+      "feature": "C6H6(GT)",
+      "rmse_increase_mean": 0.24849,
+      "rmse_increase_std": 0.00814
+    },
+    {
+      "feature": "NOx(GT)",
+      "rmse_increase_mean": 0.18519,
+      "rmse_increase_std": 0.00884
+    },
+    {
+      "feature": "sensor_board_outage_flag",
+      "rmse_increase_mean": 0.02556,
+      "rmse_increase_std": 0.00183
+    },
+    {
+      "feature": "NO2(GT)",
+      "rmse_increase_mean": 0.02445,
+      "rmse_increase_std": 0.00441
+    },
+    {
+      "feature": "PT08.S1(CO)",
+      "rmse_increase_mean": 0.02247,
+      "rmse_increase_std": 0.00288
+    },
+    {
+      "feature": "PT08.S5(O3)",
+      "rmse_increase_mean": 0.01935,
+      "rmse_increase_std": 0.00151
+    },
+    {
+      "feature": "hour_sin",
+      "rmse_increase_mean": 0.00781,
+      "rmse_increase_std": 0.00101
+    },
+    {
+      "feature": "hour",
+      "rmse_increase_mean": 0.00418,
+      "rmse_increase_std": 0.00063
+    },
+    {
+      "feature": "is_rush_hour",
+      "rmse_increase_mean": 0.00364,
+      "rmse_increase_std": 0.00117
+    },
+    {
+      "feature": "hour_cos",
+      "rmse_increase_mean": 0.00249,
+      "rmse_increase_std": 0.00085
+    },
+    {
+      "feature": "PT08.S3(NOx)",
+      "rmse_increase_mean": 0.00228,
+      "rmse_increase_std": 0.0007
+    },
+    {
+      "feature": "PT08.S4(NO2)",
+      "rmse_increase_mean": 0.00149,
+      "rmse_increase_std": 0.0004
+    },
+    {
+      "feature": "temperature_2m_rolling_24h",
+      "rmse_increase_mean": 0.00109,
+      "rmse_increase_std": 0.00022
+    },
+    {
+      "feature": "T_fused",
+      "rmse_increase_mean": 0.00099,
+      "rmse_increase_std": 0.00037
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+model_name,family,is_tuned,cv_rmse_mean,cv_rmse_std,cv_r2_mean,mae,mse,rmse,r2
+ExtraTrees (Tuned),ExtraTrees,True,0.4991,0.2431,0.8695,0.2923,0.2065,0.4544,0.8858
+ExtraTrees,ExtraTrees,False,0.5013,0.2415,0.8676,0.2913,0.1975,0.4445,0.8907
+GradientBoosting,GradientBoosting,False,0.5312,0.2368,0.8553,0.3475,0.246,0.496,0.8639
+RandomForest,RandomForest,False,0.5313,0.2495,0.8534,0.322,0.2286,0.4781,0.8735
+GradientBoosting (Tuned),GradientBoosting,True,0.5332,0.2382,0.853,0.3618,0.2547,0.5047,0.8591
+HistGradientBoosting,HistGradientBoosting,False,0.5353,0.2473,0.851,0.3258,0.2329,0.4826,0.8711
+Lasso,Lasso,False,0.5659,0.2233,0.8388,0.4377,0.331,0.5753,0.8169
+Ridge,Ridge,False,0.7177,0.2629,0.723,0.5056,0.3981,0.6309,0.7798
+LinearRegression,LinearRegression,False,0.7918,0.359,0.656,0.5074,0.4034,0.6351,0.7769
