@@ -5,7 +5,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Framework-CRISP--DM](https://img.shields.io/badge/Framework-CRISP--DM-orange.svg)]()
-[![Status-Completed](https://img.shields.io/badge/Status-Modeling%20%26%20Evaluation%20Complete-success.svg)]()
+[![Status-Complete](https://img.shields.io/badge/Status-Complete%20(All%206%20CRISP--DM%20Phases)-success.svg)]()
 [![License-Academic](https://img.shields.io/badge/License-Academic%20Use-lightgrey.svg)]()
 
 ---
@@ -56,6 +56,7 @@
   - [9.5 Feature Drivers & Model Interpretation](#95-feature-drivers--model-interpretation)
   - [9.6 Visual Gallery — Figures Produced by Abdelrahman (عبد الرحمن)](#96-visual-gallery--figures-produced-by-abdelrahman-عبد-الرحمن)
   - [9.7 Abdelrahman's Deliverables & Deployment Handover](#97-abdelrahmans-deliverables--deployment-handover)
+  - [9.8 Deployment, Final Report & Graduation Presentation](#98-deployment-final-report--graduation-presentation)
 - [10. Setup, Installation & How to Run](#10-setup-installation--how-to-run)
 
 ---
@@ -152,7 +153,9 @@ Air-Pollution-Level-Prediction/
 │   ├── scraping.py                          # Production web scraping module (Requests + BS4) (Karim)
 │   ├── api.py                               # Open-Meteo API client module (Ahmad)
 │   ├── integration.py                       # Merge & feature engineering pipeline (Al-Khatib)
-│   └── modeling.py                          # Final EDA, 7-model benchmark, tuning & evaluation (Abdelrahman)
+│   ├── modeling.py                          # Final EDA, 7-model benchmark, tuning & evaluation (Abdelrahman)
+│   ├── build_report.py                      # Automated ReportLab PDF generator for final_report.pdf
+│   └── build_presentation.py                # Automated python-pptx generator for graduation defense deck
 │
 ├── models/
 │   └── best_co_model.joblib                 # Winning ExtraTrees (Tuned) sklearn Pipeline (Abdelrahman)
@@ -188,13 +191,13 @@ Air-Pollution-Level-Prediction/
 │   │   ├── best_model_residual_diagnostics.png    # Residual histogram & residual vs predicted (Abdelrahman)
 │   │   ├── best_model_permutation_importance.png  # Top 15 hold-out permutation importances (Abdelrahman)
 │   │   └── best_model_error_by_regime.png         # RMSE & MAE across operating regimes (Abdelrahman)
-│   └── final_report.pdf                     # Final comprehensive technical report
+│   └── final_report.pdf                     # 13-page technical CRISP-DM report (21 embedded figures)
 │
 ├── presentation/
-│   └── presentation.pptx                    # Final slide deck for graduation defense
+│   └── presentation.pptx                    # 14-slide 16:9 widescreen graduation defense deck (15 figures)
 │
 ├── app/
-│   └── app.py                               # Interactive Streamlit application
+│   └── app.py                               # 4-tab Streamlit CO(GT) predictor & evaluation dashboard
 │
 ├── requirements.txt                         # Pinned Python package dependencies
 └── README.md                                # Project master documentation
@@ -960,6 +963,22 @@ Hold-out Permutation Importance (10 repeats, mean increase in test RMSE when shu
 
 ---
 
+### 9.8 Deployment, Final Report & Graduation Presentation
+
+All Phase 6 deliverables have been built, verified, and packaged:
+
+1. **Interactive Streamlit Application ([`app/app.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/app/app.py))**:
+   - **Tab 1 — Live CO(GT) Predictor**: Real-time sliders for onboard chemical sensors, Open-Meteo meteorological variables, and timestamp inputs (`hour`, `month`, `day_of_week`), dynamically building the exact 66-column feature vector (`models/best_co_model.joblib`), plus a **Simulate Sensor Board Outage** toggle that sets the 9 onboard sensor channels plus `temp_gradient` and `humidity_gradient` to `NaN` (`sensor_board_outage_flag = 1`) to demonstrate automatic weather + `NOx(GT)`/`NO2(GT)` fallback, accompanied by a Good/Moderate/High badge and Plotly gauge.
+   - **Tab 2 — Batch CSV Prediction**: 24-row hold-out sample CSV download, CSV upload, interactive Plotly forecast chart with air-quality threshold bands, and batch prediction CSV download.
+   - **Tab 3 — Model & Evaluation Dashboard**: Interactive Plotly visualizations for the 9-model benchmark, 1,535-hour chronological hold-out tracking with outage markers, operating regime breakdown, and top-15 permutation importances.
+   - **Tab 4 — CRISP-DM Project Overview**: Full team summary (Sama, Karim, Ahmad, Al-Khatib, Abdelrahman) and filterable gallery of `reports/figures/*.png`.
+2. **Technical Final Report ([`reports/final_report.pdf`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/final_report.pdf))**:
+   - Generated programmatically via [`src/build_report.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/build_report.py) using `reportlab` — **13 pages**, **21 embedded figures**, covering all 6 CRISP-DM phases, every engineer's methodology, evaluation metrics, limitations, and deployment.
+3. **Graduation Defense Presentation ([`presentation/presentation.pptx`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/presentation/presentation.pptx))**:
+   - Generated programmatically via [`src/build_presentation.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/build_presentation.py) using `python-pptx` — **14 widescreen (16:9) slides** with **15 embedded high-res figures**, KPI cards, and speaker-ready summaries.
+
+---
+
 ## 10. Setup, Installation & How to Run
 
 ### 10.1 Environment Setup
@@ -999,7 +1018,16 @@ python -m src.integration
 # 5. Run Final EDA, Modeling & Evaluation (Abdelrahman)
 python -m src.modeling
 
-# 6. Launch Jupyter Notebooks for interactive walkthroughs
+# 6. Generate Final Technical PDF Report (13 pages)
+python -m src.build_report
+
+# 7. Generate Graduation Defense Presentation (14 slides)
+python -m src.build_presentation
+
+# 8. Launch Interactive Streamlit Prediction App
+python -m streamlit run app/app.py
+
+# 9. Launch Jupyter Notebooks for interactive walkthroughs
 jupyter lab
 ```
 
