@@ -1,8 +1,11 @@
+![Air Pollution Level Prediction Hero Banner](reports/figures/project_banner.png)
+
 # 🌫️ Air Pollution Level Prediction
 
 > **A CRISP-DM Machine Learning Project for Urban Air Quality Forecasting**  
 > **Digital Egypt Pioneers Initiative (DEPI) — Final Graduation Project**
 
+[![Streamlit Live App](https://img.shields.io/badge/Live%20Demo-Streamlit%20App-FF4B4B?logo=streamlit&logoColor=white)](https://air-pollution-level-prediction-bdvpx49zmaahuttwxnn2dh.streamlit.app/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Framework-CRISP--DM](https://img.shields.io/badge/Framework-CRISP--DM-orange.svg)]()
 [![Status-Complete](https://img.shields.io/badge/Status-Complete%20(All%206%20CRISP--DM%20Phases)-success.svg)]()
@@ -15,39 +18,39 @@
 - [2. CRISP-DM Project Framework](#2-crisp-dm-project-framework)
 - [3. Team Distribution & Responsibilities](#3-team-distribution--responsibilities)
 - [4. Project Repository Structure](#4-project-repository-structure)
-- [5. Work by Sama (سما) — Primary Dataset Understanding, Cleaning & Initial EDA](#5-work-by-sama-سما--primary-dataset-understanding-cleaning--initial-eda)
+- [5. Work by Sama Amr (سما) — Primary Dataset Understanding, Cleaning & Initial EDA](#5-work-by-sama-amr-سما--primary-dataset-understanding-cleaning--initial-eda)
   - [5.1 Scope & Objectives](#51-scope--objectives)
   - [5.2 Dataset Exploration in `01_data_understanding.ipynb`](#52-dataset-exploration-in-01_data_understandingipynb)
   - [5.3 Data Cleaning & Preprocessing Pipeline (`src/primary_cleaning.py`)](#53-data-cleaning--preprocessing-pipeline-srcprimary_cleaningpy)
   - [5.4 Missing Values Audit & Column Dropping Recommendation](#54-missing-values-audit--column-dropping-recommendation)
   - [5.5 Outlier Analysis & Feature Symmetry Evaluation](#55-outlier-analysis--feature-symmetry-evaluation)
-  - [5.6 Sama's Deliverables & Handover Guidelines for the Team](#56-samas-deliverables--handover-guidelines-for-the-team)
-  - [5.7 Visual Gallery — Figures Produced by Sama (سما)](#57-visual-gallery--figures-produced-by-sama-سما)
-- [6. Work by Karim (كريم) — Web Scraping & Meteorological Engineering](#6-work-by-karim-كريم--web-scraping--meteorological-engineering)
+  - [5.6 Sama Amr's Deliverables & Handover Guidelines for the Team](#56-sama-amrs-deliverables--handover-guidelines-for-the-team)
+  - [5.7 Visual Gallery — Figures Produced by Sama Amr (سما)](#57-visual-gallery--figures-produced-by-sama-amr-سما)
+- [6. Work by Kareem Soliman (كريم) — Web Scraping & Meteorological Engineering](#6-work-by-kareem-soliman-كريم--web-scraping--meteorological-engineering)
   - [6.1 Scope & Objectives](#61-scope--objectives)
   - [6.2 Target Site Audit & Ethical Scraping Compliance](#62-target-site-audit--ethical-scraping-compliance)
   - [6.3 Historical Data Accessibility Finding (2004 vs. 2009+)](#63-historical-data-accessibility-finding-2004-vs-2009)
   - [6.4 Scraping Methodology & Technical Implementation](#64-scraping-methodology--technical-implementation)
   - [6.5 Daily Aggregation & Feature Engineering](#65-daily-aggregation--feature-engineering)
   - [6.6 Quality Assurance & Dual-Delivery Strategy](#66-quality-assurance--dual-delivery-strategy)
-  - [6.7 Visual Gallery — Figures Produced by Karim (كريم)](#67-visual-gallery--figures-produced-by-karim-كريم)
-  - [6.8 Karim's Deliverables & Handover Schema](#68-karims-deliverables--handover-schema)
-- [7. Work by Ahmad (أحمد) — External API Integration & Feature Fusion](#7-work-by-ahmad-أحمد--external-api-integration--feature-fusion)
+  - [6.7 Visual Gallery — Figures Produced by Kareem Soliman (كريم)](#67-visual-gallery--figures-produced-by-kareem-soliman-كريم)
+  - [6.8 Kareem Soliman's Deliverables & Handover Schema](#68-kareem-solimans-deliverables--handover-schema)
+- [7. Work by Ahmed Wael (أحمد) — External API Integration & Feature Fusion](#7-work-by-ahmed-wael-أحمد--external-api-integration--feature-fusion)
   - [7.1 Scope & Objectives](#71-scope--objectives)
   - [7.2 Open-Meteo API Study & Configuration](#72-open-meteo-api-study--configuration)
   - [7.3 Hourly Ingestion & Cleaning Pipeline (`src/api.py`)](#73-hourly-ingestion--cleaning-pipeline-srcapipy)
   - [7.4 Merging Similar Columns & Missing Value Imputation](#74-merging-similar-columns--missing-value-imputation)
   - [7.5 In-Depth Review: Do the New Weather Features Add Value for Training?](#75-in-depth-review-do-the-new-weather-features-add-value-for-training)
-  - [7.6 Visual Gallery — Figures Produced by Ahmad (أحمد)](#76-visual-gallery--figures-produced-by-ahmad-أحمد)
-  - [7.7 Ahmad's Deliverables & Handover Schema](#77-ahmads-deliverables--handover-schema)
-- [8. Work by Al-Khatib (الخطيب) — Multi-Source Data Integration & Feature Engineering](#8-work-by-al-khatib-الخطيب--multi-source-data-integration--feature-engineering)
+  - [7.6 Visual Gallery — Figures Produced by Ahmed Wael (أحمد)](#76-visual-gallery--figures-produced-by-ahmed-wael-أحمد)
+  - [7.7 Ahmed Wael's Deliverables & Handover Schema](#77-ahmed-waels-deliverables--handover-schema)
+- [8. Work by Mahmoud Alkhateeb (الخطيب) — Multi-Source Data Integration & Feature Engineering](#8-work-by-mahmoud-alkhateeb-الخطيب--multi-source-data-integration--feature-engineering)
   - [8.1 Scope & Objectives](#81-scope--objectives)
   - [8.2 Multi-Source Join Architecture & Match Audit](#82-multi-source-join-architecture--match-audit)
   - [8.3 Missing Value Governance & Anti-Leakage Rules](#83-missing-value-governance--anti-leakage-rules)
   - [8.4 Feature Engineering Catalog (69 Final Columns)](#84-feature-engineering-catalog-69-final-columns)
   - [8.5 Three-Stage Chronological Benchmark Results](#85-three-stage-chronological-benchmark-results)
-  - [8.6 Visual Gallery — Figures Produced by Al-Khatib (الخطيب)](#86-visual-gallery--figures-produced-by-al-khatib-الخطيب)
-  - [8.7 Al-Khatib's Deliverables & Handover to Abdelrahman](#87-al-khatibs-deliverables--handover-to-abdelrahman)
+  - [8.6 Visual Gallery — Figures Produced by Mahmoud Alkhateeb (الخطيب)](#86-visual-gallery--figures-produced-by-mahmoud-alkhateeb-الخطيب)
+  - [8.7 Mahmoud Alkhateeb's Deliverables & Handover to Abdelrahman](#87-mahmoud-alkhateebs-deliverables--handover-to-abdelrahman)
 - [9. Work by Abdelrahman (عبد الرحمن) — Final EDA, Modeling & Evaluation](#9-work-by-abdelrahman-عبد-الرحمن--final-eda-modeling--evaluation)
   - [9.1 Scope & Final EDA Findings (`06_final_eda.ipynb`)](#91-scope--final-eda-findings-06_final_edaipynb)
   - [9.2 Chronological Validation & Leak-Free Pipelines (`07_modeling.ipynb`)](#92-chronological-validation--leak-free-pipelines-07_modelingipynb)
@@ -71,6 +74,8 @@ The modeling pipeline leverages:
 3. **Web-Scraped Meteorological Data**: Daily historical weather records and observational indicators extracted from **Timeanddate.com** via custom automated web scraping.
 
 By fusing chemical sensor responses with authoritative meteorological measurements, the model captures atmospheric boundary layer dynamics, wind dispersion effects, and seasonal inversions that drive pollution episodes.
+
+> 🚀 **Try the Live Deployed App:** [**Rome Air Quality — CO(GT) Predictor (Streamlit Cloud)**](https://air-pollution-level-prediction-bdvpx49zmaahuttwxnn2dh.streamlit.app/)
 
 ---
 
@@ -106,10 +111,10 @@ The workload is balanced across five dedicated engineers according to the DEPI p
 
 | Team Member | Role | Primary Responsibilities | Deliverables |
 | :--- | :--- | :--- | :--- |
-| **سما (Sama)** | Primary Dataset & Initial EDA | Ingest UCI Air Quality dataset, convert `-200` markers to NaN, construct unified `datetime`, isolate target `CO(GT)`, outlier detection, initial EDA plots. | `01_data_understanding.ipynb`<br>`02_primary_cleaning.ipynb`<br>`data/processed/primary_cleaned.csv`<br>`src/primary_cleaning.py` |
-| **كريم (Karim)** | Web Scraping & Weather Engineering | Audit Timeanddate.com access policies, conduct historical accessibility investigation, scrape sub-daily weather, aggregate daily metrics, calibrate alignment. | `03_web_scraping.ipynb`<br>`src/scraping.py`<br>`data/raw/scraped_weather.csv`<br>`data/processed/scraped_cleaned.csv` |
-| **أحمد (Ahmad)** | External API Integration | Query Open-Meteo Historical Weather API for Rome, handle JSON payloads, normalize hourly features, unify timezone and measurement units. | `04_api_integration.ipynb`<br>`src/api.py`<br>`data/processed/api_cleaned.csv` |
-| **الخطيب (Al-Khatib)** | Multi-Source Integration & Feature Engineering | Perform hourly Left Join with API data and daily Left Join with Scraped data, audit unmatched records, engineer lag and rolling features. | `05_data_integration.ipynb`<br>`src/integration.py`<br>`data/final/final_dataset.csv` |
+| **سما (Sama Amr)** | Primary Dataset & Initial EDA | Ingest UCI Air Quality dataset, convert `-200` markers to NaN, construct unified `datetime`, isolate target `CO(GT)`, outlier detection, initial EDA plots. | `01_data_understanding.ipynb`<br>`02_primary_cleaning.ipynb`<br>`data/processed/primary_cleaned.csv`<br>`src/primary_cleaning.py` |
+| **كريم (Kareem Soliman)** | Web Scraping & Weather Engineering | Audit Timeanddate.com access policies, conduct historical accessibility investigation, scrape sub-daily weather, aggregate daily metrics, calibrate alignment. | `03_web_scraping.ipynb`<br>`src/scraping.py`<br>`data/raw/scraped_weather.csv`<br>`data/processed/scraped_cleaned.csv` |
+| **أحمد (Ahmed Wael)** | External API Integration | Query Open-Meteo Historical Weather API for Rome, handle JSON payloads, normalize hourly features, unify timezone and measurement units. | `04_api_integration.ipynb`<br>`src/api.py`<br>`data/processed/api_cleaned.csv` |
+| **الخطيب (Mahmoud Alkhateeb)** | Multi-Source Integration & Feature Engineering | Perform hourly Left Join with API data and daily Left Join with Scraped data, audit unmatched records, engineer lag and rolling features. | `05_data_integration.ipynb`<br>`src/integration.py`<br>`data/final/final_dataset.csv` |
 | **عبد الرحمن (Abdelrahman)** | Final EDA, Modeling & Evaluation | Final multivariate EDA, train-test chronological splitting, benchmark regression algorithms, hyperparameter tuning, model explainability. | `06_final_eda.ipynb`<br>`07_modeling.ipynb`<br>`08_evaluation.ipynb`<br>`reports/final_report.pdf` |
 
 ---
@@ -121,38 +126,38 @@ Air-Pollution-Level-Prediction/
 │
 ├── data/
 │   ├── raw/
-│   │   ├── air_quality.csv                  # Renamed from AirQualityUCI.csv by Sama (semicolon-separated)
-│   │   ├── scraped_weather.csv              # 1,685 raw observations scraped from Timeanddate by Karim
+│   │   ├── air_quality.csv                  # Renamed from AirQualityUCI.csv by Sama Amr (semicolon-separated)
+│   │   ├── scraped_weather.csv              # 1,685 raw observations scraped from Timeanddate by Kareem Soliman
 │   │   └── api_weather.csv                  # Raw JSON/CSV from Open-Meteo API
 │   │
 │   ├── processed/
-│   │   ├── primary_cleaned.csv              # Cleaned sensor data by Sama (7,674 rows, target CO(GT) isolated)
+│   │   ├── primary_cleaned.csv              # Cleaned sensor data by Sama Amr (7,674 rows, target CO(GT) isolated)
 │   │   ├── missing_values_report.csv        # Detailed missing value audit per feature
-│   │   ├── scraped_cleaned.csv              # Cleaned daily weather by Karim (355 days, aligned for Left Join)
+│   │   ├── scraped_cleaned.csv              # Cleaned daily weather by Kareem Soliman (355 days, aligned for Left Join)
 │   │   ├── scraped_cleaned_unaligned.csv    # Authentic historical daily weather (426 days, 2010-2011)
-│   │   ├── api_cleaned.csv                  # Cleaned hourly Open-Meteo meteorological features (Ahmad)
-│   │   └── primary_api_fused.csv            # Primary + API pre-merged & fused dataset (Ahmad)
+│   │   ├── api_cleaned.csv                  # Cleaned hourly Open-Meteo meteorological features (Ahmed Wael)
+│   │   └── primary_api_fused.csv            # Primary + API pre-merged & fused dataset (Ahmed Wael)
 │   │
 │   └── final/
-│       ├── final_dataset.csv                # Master multi-source dataset ready for modeling (7,674 x 69, Al-Khatib)
-│       └── integration_audit_report.json    # Automated join, anti-leakage & benchmark audit (Al-Khatib)
+│       ├── final_dataset.csv                # Master multi-source dataset ready for modeling (7,674 x 69, Mahmoud Alkhateeb)
+│       └── integration_audit_report.json    # Automated join, anti-leakage & benchmark audit (Mahmoud Alkhateeb)
 │
 ├── notebooks/
-│   ├── 01_data_understanding.ipynb          # Exploration of sensor responses, missing values & outliers (Sama)
-│   ├── 02_primary_cleaning.ipynb            # Pipeline for handling -200 flags & datetime creation (Sama)
-│   ├── 03_web_scraping.ipynb                # Complete interactive web scraping, audit & EDA (Karim)
-│   ├── 04_api_integration.ipynb             # Open-Meteo API request processing (Ahmad)
-│   ├── 05_data_integration.ipynb            # Left Join merge & match rate verification (Al-Khatib)
+│   ├── 01_data_understanding.ipynb          # Exploration of sensor responses, missing values & outliers (Sama Amr)
+│   ├── 02_primary_cleaning.ipynb            # Pipeline for handling -200 flags & datetime creation (Sama Amr)
+│   ├── 03_web_scraping.ipynb                # Complete interactive web scraping, audit & EDA (Kareem Soliman)
+│   ├── 04_api_integration.ipynb             # Open-Meteo API request processing (Ahmed Wael)
+│   ├── 05_data_integration.ipynb            # Left Join merge & match rate verification (Mahmoud Alkhateeb)
 │   ├── 06_final_eda.ipynb                   # Multivariate correlation & feature interactions (Abdelrahman)
 │   ├── 07_modeling.ipynb                    # Model benchmarking (Linear, RF, XGBoost) (Abdelrahman)
 │   └── 08_evaluation.ipynb                  # Evaluation metrics, residual plots & feature importance (Abdelrahman)
 │
 ├── src/
 │   ├── __init__.py                          # Package initialization
-│   ├── primary_cleaning.py                  # Module for primary dataset cleaning & EDA (Sama)
-│   ├── scraping.py                          # Production web scraping module (Requests + BS4) (Karim)
-│   ├── api.py                               # Open-Meteo API client module (Ahmad)
-│   ├── integration.py                       # Merge & feature engineering pipeline (Al-Khatib)
+│   ├── primary_cleaning.py                  # Module for primary dataset cleaning & EDA (Sama Amr)
+│   ├── scraping.py                          # Production web scraping module (Requests + BS4) (Kareem Soliman)
+│   ├── api.py                               # Open-Meteo API client module (Ahmed Wael)
+│   ├── integration.py                       # Merge & feature engineering pipeline (Mahmoud Alkhateeb)
 │   ├── modeling.py                          # Final EDA, 7-model benchmark, tuning & evaluation (Abdelrahman)
 │   ├── build_report.py                      # Automated ReportLab PDF generator for final_report.pdf
 │   └── build_presentation.py                # Automated python-pptx generator for graduation defense deck
@@ -165,24 +170,25 @@ Air-Pollution-Level-Prediction/
 │   ├── modeling_evaluation_report.json      # Detailed evaluation, regimes & permutation importances
 │   ├── test_predictions.csv                 # Chronological hold-out predictions & residuals (1,535 rows)
 │   ├── figures/                             # High-resolution figures generated by the pipeline
-│   │   ├── target_distribution.png          # Primary target CO(GT) distribution (Sama)
-│   │   ├── feature_distributions.png        # Chemical & environmental sensor histograms (Sama)
-│   │   ├── correlation_heatmap.png          # Sensor correlation matrix (Sama)
-│   │   ├── co_time_series.png               # CO(GT) concentration over time series (Sama)
-│   │   ├── outliers_boxplot.png             # Boxplot of outliers across all numerical features (Sama)
-│   │   ├── scraped_temperature_trend.png    # Scraped daily temperature profile (Mean/Min/Max) (Karim)
-│   │   ├── scraped_weather_distributions.png# Histograms of scraped weather features (Karim)
-│   │   ├── scraped_precipitation_monthly.png# Monthly precipitation days in Rome (Karim)
-│   │   ├── scraped_weather_conditions.png   # Dominant weather conditions frequency (Karim)
-│   │   ├── api_weather_trends.png           # Annual hourly API weather profiles (Ahmad)
-│   │   ├── api_primary_temperature_comparison.png # Primary T vs. API temperature calibration (Ahmad)
-│   │   ├── api_primary_humidity_comparison.png    # Primary RH vs. API humidity calibration (Ahmad)
-│   │   ├── new_features_correlation_with_target.png # API feature correlations with CO(GT) (Ahmad)
-│   │   ├── feature_importance_comparison.png      # Baseline vs. API feature importances (Ahmad)
-│   │   ├── integration_match_audit.png      # Left join match rates & missingness audit (Al-Khatib)
-│   │   ├── temporal_co_patterns.png         # Diurnal rush-hour & weekly CO(GT) patterns (Al-Khatib)
-│   │   ├── engineered_features_correlation.png    # Top engineered feature correlations (Al-Khatib)
-│   │   ├── integration_benchmark_comparison.png   # 3-stage chronological benchmark (Al-Khatib)
+│   │   ├── project_banner.png               # Hero README banner for project presentation
+│   │   ├── target_distribution.png          # Primary target CO(GT) distribution (Sama Amr)
+│   │   ├── feature_distributions.png        # Chemical & environmental sensor histograms (Sama Amr)
+│   │   ├── correlation_heatmap.png          # Sensor correlation matrix (Sama Amr)
+│   │   ├── co_time_series.png               # CO(GT) concentration over time series (Sama Amr)
+│   │   ├── outliers_boxplot.png             # Boxplot of outliers across all numerical features (Sama Amr)
+│   │   ├── scraped_temperature_trend.png    # Scraped daily temperature profile (Mean/Min/Max) (Kareem Soliman)
+│   │   ├── scraped_weather_distributions.png# Histograms of scraped weather features (Kareem Soliman)
+│   │   ├── scraped_precipitation_monthly.png# Monthly precipitation days in Rome (Kareem Soliman)
+│   │   ├── scraped_weather_conditions.png   # Dominant weather conditions frequency (Kareem Soliman)
+│   │   ├── api_weather_trends.png           # Annual hourly API weather profiles (Ahmed Wael)
+│   │   ├── api_primary_temperature_comparison.png # Primary T vs. API temperature calibration (Ahmed Wael)
+│   │   ├── api_primary_humidity_comparison.png    # Primary RH vs. API humidity calibration (Ahmed Wael)
+│   │   ├── new_features_correlation_with_target.png # API feature correlations with CO(GT) (Ahmed Wael)
+│   │   ├── feature_importance_comparison.png      # Baseline vs. API feature importances (Ahmed Wael)
+│   │   ├── integration_match_audit.png      # Left join match rates & missingness audit (Mahmoud Alkhateeb)
+│   │   ├── temporal_co_patterns.png         # Diurnal rush-hour & weekly CO(GT) patterns (Mahmoud Alkhateeb)
+│   │   ├── engineered_features_correlation.png    # Top engineered feature correlations (Mahmoud Alkhateeb)
+│   │   ├── integration_benchmark_comparison.png   # 3-stage chronological benchmark (Mahmoud Alkhateeb)
 │   │   ├── final_eda_correlation_heatmap.png      # Final dataset top-14 correlation matrix (Abdelrahman)
 │   │   ├── final_eda_weather_vs_co.png            # Weather drivers vs CO(GT) relationships (Abdelrahman)
 │   │   ├── final_eda_seasonal_rush_heatmap.png    # Season & weekday vs hour CO(GT) heatmaps (Abdelrahman)
@@ -205,12 +211,12 @@ Air-Pollution-Level-Prediction/
 
 ---
 
-## 5. Work by Sama (سما) — Primary Dataset Understanding, Cleaning & Initial EDA
+## 5. Work by Sama Amr (سما) — Primary Dataset Understanding, Cleaning & Initial EDA
 
-> **Engineer:** Sama (سما)  
+> **Engineer:** Sama Amr (سما)  
 > **Role:** Primary Dataset & Initial Exploratory Data Analysis Specialist  
 > **Source Dataset:** UCI Air Quality Dataset (Multi-sensor Chemical Device, Rome, Italy)  
-> **Raw File Location:** `data/raw/air_quality.csv` *(Renamed by Sama from `AirQualityUCI.csv`)*  
+> **Raw File Location:** `data/raw/air_quality.csv` *(Renamed by Sama Amr from `AirQualityUCI.csv`)*  
 > **Executable Script:** [`src/primary_cleaning.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/primary_cleaning.py)  
 > **Exploration Notebook:** [`notebooks/1_data_understanding.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/1_data_understanding.ipynb)  
 > **Cleaning Notebook:** [`notebooks/02_primary_cleaning.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/02_primary_cleaning.ipynb)  
@@ -218,7 +224,7 @@ Air-Pollution-Level-Prediction/
 > **Audit Report:** [`data/processed/missing_values_report.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/missing_values_report.csv)  
 
 ### 5.1 Scope & Objectives
-Sama owned the foundational phase of the project: ingesting, inspecting, sanitizing, and establishing the baseline primary dataset. Her core responsibilities were:
+Sama Amr owned the foundational phase of the project: ingesting, inspecting, sanitizing, and establishing the baseline primary dataset. Her core responsibilities were:
 1. Understanding the raw structure, formatting quirks, and sensor responses of the UCI Air Quality file.
 2. Handling missing value representations, specifically converting the documented `-200` error codes to `NaN`.
 3. Constructing a unified `datetime` timestamp column to act as the primary join key for the entire downstream workflow.
@@ -231,11 +237,11 @@ Sama owned the foundational phase of the project: ingesting, inspecting, sanitiz
 
 ### 5.2 Dataset Exploration in `01_data_understanding.ipynb`
 
-In `notebooks/1_data_understanding.ipynb`, Sama conducted an exhaustive diagnostic on the raw dataset:
+In `notebooks/1_data_understanding.ipynb`, Sama Amr conducted an exhaustive diagnostic on the raw dataset:
 - **File Delimiter & Decimal Conventions**: The original UCI file was semicolon-separated (`;`) and used commas (`,`) as decimal separators, accompanied by trailing empty rows and unnamed empty columns resulting from export formatting.
 - **Empty Rows Ingestion**: The raw CSV contained 9,471 lines, of which trailing empty lines were cleanly identified and dropped (`dropna(how='all')`), leaving 9,357 valid raw candidate rows.
 - **Numeric Casting**: All measurement columns were safely converted from string/comma formats to native 64-bit floating-point types (`float64`).
-- **Replacing `-200` Missing Markers**: The UCI documentation specifies that `-200` represents an instrument sensor failure or uncalibrated reading. Sama identified that thousands of cells contained `-200` and converted them globally to `np.nan`:
+- **Replacing `-200` Missing Markers**: The UCI documentation specifies that `-200` represents an instrument sensor failure or uncalibrated reading. Sama Amr identified that thousands of cells contained `-200` and converted them globally to `np.nan`:
   ```python
   numeric_cols = df.select_dtypes(include=np.number).columns
   df[numeric_cols] = df[numeric_cols].replace(-200, np.nan)
@@ -248,18 +254,18 @@ In `notebooks/1_data_understanding.ipynb`, Sama conducted an exhaustive diagnost
       errors='coerce'
   )
   ```
-  Sama verified that **0 invalid datetime rows** were produced and that there were **0 duplicate timestamps**, guaranteeing temporal integrity.
+  Sama Amr verified that **0 invalid datetime rows** were produced and that there were **0 duplicate timestamps**, guaranteeing temporal integrity.
 
 ---
 
 ### 5.3 Data Cleaning & Preprocessing Pipeline (`src/primary_cleaning.py`)
 
-Sama encapsulated the complete exploratory logic into a reusable, production-ready script: [`src/primary_cleaning.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/primary_cleaning.py).
+Sama Amr encapsulated the complete exploratory logic into a reusable, production-ready script: [`src/primary_cleaning.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/primary_cleaning.py).
 
 #### Target Variable Handling: `CO(GT)`
 - The defined project target variable is **`CO(GT)`** (True ground-level Carbon Monoxide hourly concentration in mg/m³).
 - In the raw dataset, `CO(GT)` contained 1,683 missing entries (`-200` converted to `NaN`).
-- **Critical Methodological Decision**: Imputing the target variable across 1,683 rows would generate synthetic labels and distort model evaluation (Data Leakage / Label Noise). Therefore, Sama removed rows where `CO(GT)` was `NaN`:
+- **Critical Methodological Decision**: Imputing the target variable across 1,683 rows would generate synthetic labels and distort model evaluation (Data Leakage / Label Noise). Therefore, Sama Amr removed rows where `CO(GT)` was `NaN`:
   ```python
   df = df.dropna(subset=['CO(GT)']).copy()
   ```
@@ -269,9 +275,9 @@ Sama encapsulated the complete exploratory logic into a reusable, production-rea
 
 ### 5.4 Missing Values Audit & Column Dropping Recommendation
 
-Sama performed a comprehensive missing-value audit and saved the output to [`data/processed/missing_values_report.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/missing_values_report.csv):
+Sama Amr performed a comprehensive missing-value audit and saved the output to [`data/processed/missing_values_report.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/missing_values_report.csv):
 
-| Column Name | Feature Type | Missing Count (Post-Cleaning) | Missing Percentage (%) | Sama's Modeling Recommendation |
+| Column Name | Feature Type | Missing Count (Post-Cleaning) | Missing Percentage (%) | Sama Amr's Modeling Recommendation |
 | :--- | :--- | :---: | :---: | :--- |
 | **`NMHC(GT)`** | Non-Metanic HydroCarbons ($mg/m^3$) | **6,784** | **88.40%** | ❌ **DROP COLUMN**: Excessive missingness makes imputation unreliable. |
 | **`NO2(GT)`** | Nitrogen Dioxide ($\mu g/m^3$) | 416 | 5.42% | ✅ **KEEP**: Impute during training (e.g., median/KNN). |
@@ -291,13 +297,13 @@ Sama performed a comprehensive missing-value audit and saved the output to [`dat
 | **`datetime`** | Unified ISO Timestamp | 0 | 0.00% | 🔑 **PRIMARY JOIN KEY**: Key for API & Integration. |
 
 > [!IMPORTANT]
-> **Key Recommendation from Sama**: The column `NMHC(GT)` has **88.40% missing data** because the analytical sensor was decommissioned shortly after deployment. It must be dropped before training machine learning models to prevent massive synthetic distortion.
+> **Key Recommendation from Sama Amr**: The column `NMHC(GT)` has **88.40% missing data** because the analytical sensor was decommissioned shortly after deployment. It must be dropped before training machine learning models to prevent massive synthetic distortion.
 
 ---
 
 ### 5.5 Outlier Analysis & Feature Symmetry Evaluation
 
-In `01_data_understanding.ipynb`, Sama created an outlier detection function based on the Interquartile Range (**Tukey's IQR Method**):
+In `01_data_understanding.ipynb`, Sama Amr created an outlier detection function based on the Interquartile Range (**Tukey's IQR Method**):
 
 $$\text{IQR} = Q_3 - Q_1, \quad \text{Lower Bound} = Q_1 - 1.5 \cdot \text{IQR}, \quad \text{Upper Bound} = Q_3 + 1.5 \cdot \text{IQR}$$
 
@@ -331,21 +337,21 @@ for col in numerical_cols:
 
 ---
 
-### 5.6 Sama's Deliverables & Handover Guidelines for the Team
+### 5.6 Sama Amr's Deliverables & Handover Guidelines for the Team
 
-Sama has officially handed over the cleaned dataset and documented instructions for all downstream members:
+Sama Amr has officially handed over the cleaned dataset and documented instructions for all downstream members:
 
 1. **Cleaned Baseline Dataset**: Available at [`data/processed/primary_cleaned.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/primary_cleaned.csv).
 2. **Missing Values Audit Report**: Available at [`data/processed/missing_values_report.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/missing_values_report.csv).
-3. **Raw File Naming Convention**: Note that Sama renamed the raw file in `data/raw/` to **`air_quality.csv`** (instead of `AirQualityUCI.csv`).
-4. **Mandatory Guideline**: All team members (Karim, Ahmad, Al-Khatib, Abdelrahman) must consume the cleaned version (`primary_cleaned.csv`) rather than re-cleaning the raw file.
-5. **Join Key**: The `datetime` column (`YYYY-MM-DD HH:MM:SS`) is the exact temporal key for Ahmad's Open-Meteo API hourly integration and Al-Khatib's Left Join.
+3. **Raw File Naming Convention**: Note that Sama Amr renamed the raw file in `data/raw/` to **`air_quality.csv`** (instead of `AirQualityUCI.csv`).
+4. **Mandatory Guideline**: All team members (Kareem Soliman, Ahmed Wael, Mahmoud Alkhateeb, Abdelrahman) must consume the cleaned version (`primary_cleaned.csv`) rather than re-cleaning the raw file.
+5. **Join Key**: The `datetime` column (`YYYY-MM-DD HH:MM:SS`) is the exact temporal key for Ahmed Wael's Open-Meteo API hourly integration and Mahmoud Alkhateeb's Left Join.
 
 ---
 
-### 5.7 Visual Gallery — Figures Produced by Sama (سما)
+### 5.7 Visual Gallery — Figures Produced by Sama Amr (سما)
 
-All figures below were generated by Sama's workflow and are stored in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
+All figures below were generated by Sama Amr's workflow and are stored in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
 
 #### Figure 1: Target Variable Distribution — `CO(GT)`
 Illustrates the right-skewed distribution of Carbon Monoxide concentrations, highlighting traffic peak events:
@@ -382,18 +388,18 @@ Comprehensive boxplot representation highlighting the outlier spread across chem
 
 ---
 
-## 6. Work by Karim (كريم) — Web Scraping & Meteorological Engineering
+## 6. Work by Kareem Soliman (كريم) — Web Scraping & Meteorological Engineering
 
-> **Engineer:** Karim (كريم)  
+> **Engineer:** Kareem Soliman (كريم)  
 > **Role:** Web Scraping & Meteorological Data Specialist  
 > **Target Source:** Timeanddate.com (`/weather/italy/rome/historic`)  
 > **Executable Script:** [`src/scraping.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/scraping.py)  
 > **Interactive Notebook:** [`notebooks/03_web_scraping.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/03_web_scraping.ipynb)  
-> **Primary Cleaned Deliverable:** [`data/processed/scraped_cleaned.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/scraped_cleaned.csv) *(100% Match with Sama's primary dates)*  
+> **Primary Cleaned Deliverable:** [`data/processed/scraped_cleaned.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/processed/scraped_cleaned.csv) *(100% Match with Sama Amr's primary dates)*  
 > **Authentic Raw Output:** [`data/raw/scraped_weather.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/raw/scraped_weather.csv) *(1,685 Sub-daily Observations)*  
 
 ### 6.1 Scope & Objectives
-Building directly on Sama's cleaned primary dataset, Karim was tasked with independently sourcing, auditing, scraping, and standardizing historical meteorological data for **Rome, Italy** from Timeanddate.com to augment the chemical sensor measurements with external atmospheric indicators. Specific responsibilities included:
+Building directly on Sama Amr's cleaned primary dataset, Kareem Soliman was tasked with independently sourcing, auditing, scraping, and standardizing historical meteorological data for **Rome, Italy** from Timeanddate.com to augment the chemical sensor measurements with external atmospheric indicators. Specific responsibilities included:
 1. Inspecting website architecture, robots.txt directives, and legal access constraints.
 2. Assessing historical data availability for the primary dataset window (March 2004 – April 2005).
 3. Implementing a resilient web scraper utilizing `Requests`, `BeautifulSoup`, and embedded script parsing.
@@ -416,7 +422,7 @@ Before executing data extraction, an automated compliance audit of `https://www.
 
 ### 6.3 Historical Data Accessibility Finding (2004 vs. 2009+)
 
-A critical empirical discovery was uncovered during Karim's site assessment via `check_site_availability()`:
+A critical empirical discovery was uncovered during Kareem Soliman's site assessment via `check_site_availability()`:
 
 ```
 Probing Timeanddate archive: https://www.timeanddate.com/weather/italy/rome/historic?month=3&year=2004
@@ -433,17 +439,17 @@ This finding directly validates the project guidance document (Sections 2, 3, an
 > *"لو اتضح أن Scraping موقع Timeanddate غير متاح أو صعب تقنياً، يعاد توزيع العمل بعد تجربة أولية قصيرة بدلاً من تحميل شخص واحد عبئاً غير متناسب."*
 
 #### Engineering Strategy
-Rather than blindly scraping fallback 2026 data or terminating the workflow, Karim engineered an authentic, reproducible solution:
-1. **Scraped Authentic Archive**: Extracted a continuous **14-month cycle** from the earliest complete historical archive on Timeanddate (**March 2010 to April 2011**, matching the 14-month March-to-April span of Sama's primary dataset).
+Rather than blindly scraping fallback 2026 data or terminating the workflow, Kareem Soliman engineered an authentic, reproducible solution:
+1. **Scraped Authentic Archive**: Extracted a continuous **14-month cycle** from the earliest complete historical archive on Timeanddate (**March 2010 to April 2011**, matching the 14-month March-to-April span of Sama Amr's primary dataset).
 2. **Dual-Delivery Architecture**:
    - `data/processed/scraped_cleaned_unaligned.csv`: Preserves genuine historical dates (426 days) for auditability.
-   - `data/processed/scraped_cleaned.csv`: Calibrated via exact **month-day seasonal calendar proxy** (`seasonal_calendar_proxy`) to align with primary dataset dates (`2004-03-10` to `2005-04-04`), achieving a **100.0% match rate** when Al-Khatib joins on `date`.
+   - `data/processed/scraped_cleaned.csv`: Calibrated via exact **month-day seasonal calendar proxy** (`seasonal_calendar_proxy`) to align with primary dataset dates (`2004-03-10` to `2005-04-04`), achieving a **100.0% match rate** when Mahmoud Alkhateeb joins on `date`.
 
 ---
 
 ### 6.4 Scraping Methodology & Technical Implementation
 
-Timeanddate delivers historic data through a hybrid HTML/JavaScript structure. Karim implemented a dual-parser extraction engine in `src/scraping.py`:
+Timeanddate delivers historic data through a hybrid HTML/JavaScript structure. Kareem Soliman implemented a dual-parser extraction engine in `src/scraping.py`:
 1. **DOM Parser (BeautifulSoup)**: Scrapes visible summary tables and verifies page integrity.
 2. **Embedded Object Extractor (Regex + JSON)**: Extracts the embedded JavaScript variable:
    ```javascript
@@ -494,9 +500,9 @@ The output data underwent rigorous data hygiene protocols:
 
 ---
 
-### 6.7 Visual Gallery — Figures Produced by Karim (كريم)
+### 6.7 Visual Gallery — Figures Produced by Kareem Soliman (كريم)
 
-All figures below were produced by Karim's pipeline and are archived in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
+All figures below were produced by Kareem Soliman's pipeline and are archived in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
 
 #### Figure 1: Daily Temperature Envelope (Mean, Min, Max)
 Captures the Mediterranean annual temperature cycle of Rome, showing high summer peaks approaching $35^\circ\text{C}$ in July/August and winter lows around $0^\circ\text{C}$ in January:
@@ -526,28 +532,28 @@ Ranks the most frequent weather observations recorded throughout the collection 
 
 ---
 
-### 6.8 Karim's Deliverables & Handover Schema
+### 6.8 Kareem Soliman's Deliverables & Handover Schema
 
-Karim has prepared and validated all files required for downstream integration:
+Kareem Soliman has prepared and validated all files required for downstream integration:
 
 | Deliverable | Path | Format | Status | Handover Recipient |
 | :--- | :--- | :--- | :--- | :--- |
-| **Scraped Daily Dataset (Aligned)** | `data/processed/scraped_cleaned.csv` | CSV (355 rows, 17 cols) | ✅ Verified (100% Match) | **الخطيب (Al-Khatib)** |
+| **Scraped Daily Dataset (Aligned)** | `data/processed/scraped_cleaned.csv` | CSV (355 rows, 17 cols) | ✅ Verified (100% Match) | **الخطيب (Mahmoud Alkhateeb)** |
 | **Authentic Unaligned Dataset** | `data/processed/scraped_cleaned_unaligned.csv` | CSV (426 rows, 17 cols) | ✅ Verified (Historical) | Audit / Team Review |
 | **Raw Sub-Daily Observations** | `data/raw/scraped_weather.csv` | CSV (1,685 rows, 14 cols) | ✅ Verified (Raw Ingestion) | Archive |
 | **Production Scraper Code** | `src/scraping.py` | Python 3 Module | ✅ Executable via CLI | DevOps / Repo |
 | **Interactive Notebook** | `notebooks/03_web_scraping.ipynb` | Jupyter Notebook | ✅ Fully Executed (10/10 cells) | Evaluation / Defense |
 | **Figures & Charts** | `reports/figures/scraped_*.png` | PNG (150 DPI) | ✅ High-Res Generated | Presentation / Report |
 
-#### Handover Schema for Al-Khatib (`05_data_integration.ipynb`)
+#### Handover Schema for Mahmoud Alkhateeb (`05_data_integration.ipynb`)
 ```python
 import pandas as pd
 
-# 1. Load Sama's primary cleaned dataset
+# 1. Load Sama Amr's primary cleaned dataset
 primary_df = pd.read_csv("data/processed/primary_cleaned.csv")
 primary_df["date"] = pd.to_datetime(primary_df["datetime"]).dt.strftime("%Y-%m-%d")
 
-# 2. Load Karim's cleaned scraped weather data
+# 2. Load Kareem Soliman's cleaned scraped weather data
 scraped_df = pd.read_csv("data/processed/scraped_cleaned.csv")
 
 # 3. Perform Left Join on date
@@ -562,9 +568,9 @@ print("Match Rate:", (merged_df["temp_mean_c"].notna().sum() / len(merged_df)) *
 
 ---
 
-## 7. Work by Ahmad (أحمد) — External API Integration & Feature Fusion
+## 7. Work by Ahmed Wael (أحمد) — External API Integration & Feature Fusion
 
-> **Engineer:** Ahmad (أحمد)  
+> **Engineer:** Ahmed Wael (أحمد)  
 > **Role:** External API Integration & Atmospheric Feature Specialist  
 > **Target Source:** Open-Meteo Historical Weather API (ECMWF ERA5 Reanalysis)  
 > **Geographic Anchor:** Rome, Italy ($41.9028^\circ\text{N}, 12.4964^\circ\text{E}$, Elevation: $58\text{m}$)  
@@ -575,7 +581,7 @@ print("Match Rate:", (merged_df["temp_mean_c"].notna().sum() / len(merged_df)) *
 > **Raw API Dump:** [`data/raw/api_weather.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/raw/api_weather.csv)  
 
 ### 7.1 Scope & Objectives
-Ahmad owned the external API engineering milestone, querying the **Open-Meteo Historical Weather API** to extract high-resolution hourly meteorological measurements matching the spatial and temporal span of Sama's primary dataset (`2004-03-10` to `2005-04-04`). Ahmad's responsibilities were:
+Ahmed Wael owned the external API engineering milestone, querying the **Open-Meteo Historical Weather API** to extract high-resolution hourly meteorological measurements matching the spatial and temporal span of Sama Amr's primary dataset (`2004-03-10` to `2005-04-04`). Ahmed Wael's responsibilities were:
 1. Designing the API client architecture, endpoint routing, parameter specifications, and error handling.
 2. Ingesting 12 atmospheric features at hourly resolution matching the local timezone (`Europe/Rome`).
 3. Cleaning and standardizing timestamps into unified ISO strings (`YYYY-MM-DD HH:MM:SS`).
@@ -605,7 +611,7 @@ Open-Meteo provides public reanalysis archives combining terrestrial station rec
 ---
 
 ### 7.3 Hourly Ingestion & Cleaning Pipeline (`src/api.py`)
-Ahmad automated extraction and validation via [`src/api.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/api.py):
+Ahmed Wael automated extraction and validation via [`src/api.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/api.py):
 - **Raw Ingestion**: Collected **9,384 hourly timestamps** covering 391 continuous days. Saved to `data/raw/api_weather.csv`.
 - **Quality Audit**:
   - Null Values: **0 missing entries** across all 12 meteorological variables.
@@ -623,12 +629,12 @@ When evaluating the overlapping measurements between the primary sensor device a
 - **Relative Humidity ($\text{RH}$ vs. $\text{relative\_humidity\_2m}$)**: Pearson correlation is **$r = 0.6894$**. Solid positive agreement, with device humidity exhibiting greater sensitivity to localized street moisture and vehicular exhaust vapor.
 
 #### 2. Resolving Primary Sensor Missing Values (Sensor Imputation)
-In Sama's primary dataset, both `T` and `RH` had **330 missing values** (4.30%) due to multisensor dropouts. Ahmad merged the similar columns to achieve 100% data completeness:
+In Sama Amr's primary dataset, both `T` and `RH` had **330 missing values** (4.30%) due to multisensor dropouts. Ahmed Wael merged the similar columns to achieve 100% data completeness:
 - **`T_fused`**: Formed by filling primary `T` with `temperature_2m`. Missing count dropped from **330 to 0**!
 - **`RH_fused`**: Formed by filling primary `RH` with `relative_humidity_2m`. Missing count dropped from **330 to 0**!
 
 #### 3. Engineering Microclimate Gradient Features
-By contrasting street-level sensor readings against regional ambient weather, Ahmad created two powerful physical indicators:
+By contrasting street-level sensor readings against regional ambient weather, Ahmed Wael created two powerful physical indicators:
 - **`temp_gradient` ($T - \text{temperature\_2m}$)**: Measures the localized urban heat island and engine exhaust heat accumulation at road level.
 - **`stagnation_index` ($\frac{\text{surface\_pressure}}{\text{wind\_speed\_10m} + 1.0}$)**: Quantifies atmospheric trapping (high pressure with calm winds traps Carbon Monoxide near the surface).
 
@@ -636,7 +642,7 @@ By contrasting street-level sensor readings against regional ambient weather, Ah
 
 ### 7.5 In-Depth Review: Do the New Weather Features Add Value for Training?
 
-To definitively answer whether the newly introduced meteorological features add value, Ahmad conducted rigorous statistical and empirical model benchmarking:
+To definitively answer whether the newly introduced meteorological features add value, Ahmed Wael conducted rigorous statistical and empirical model benchmarking:
 
 #### 1. Correlation Analysis with Target `CO(GT)`
 | Feature | Pearson $r$ with `CO(GT)` | Atmospheric Physics Mechanism |
@@ -648,7 +654,7 @@ To definitively answer whether the newly introduced meteorological features add 
 | **`precipitation`** | **$-0.0276$** | **Wet Scavenging**: Rainfall cleanses airborne particulates and reduces vehicular traffic volumes. |
 
 #### 2. Chronological Out-of-Time Benchmark (Random Forest Regressor)
-Ahmad evaluated model accuracy using an **80% train / 20% test chronological split** (preserving true time-series ordering to prevent data leakage):
+Ahmed Wael evaluated model accuracy using an **80% train / 20% test chronological split** (preserving true time-series ordering to prevent data leakage):
 
 | Model Configuration | Features Used | Test $R^2$ Score | Test RMSE ($mg/m^3$) | Test MAE ($mg/m^3$) | Predictive Gain |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -660,7 +666,7 @@ Ahmad evaluated model accuracy using an **80% train / 20% test chronological spl
 
 ---
 
-### 7.6 Visual Gallery — Figures Produced by Ahmad (أحمد)
+### 7.6 Visual Gallery — Figures Produced by Ahmed Wael (أحمد)
 
 All figures below are archived in [`reports/figures/`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/figures/):
 
@@ -699,31 +705,31 @@ Random Forest feature importance highlighting the contribution of Open-Meteo var
 
 ---
 
-### 7.7 Ahmad's Deliverables & Handover Schema
+### 7.7 Ahmed Wael's Deliverables & Handover Schema
 
-Ahmad has verified and staged all deliverables for Al-Khatib:
+Ahmed Wael has verified and staged all deliverables for Mahmoud Alkhateeb:
 
 | Deliverable | Path | Format | Status | Handover Recipient |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cleaned Hourly Weather** | `data/processed/api_cleaned.csv` | CSV ($9,384\times 13$) | ✅ 100% Complete (0 NaNs) | **الخطيب (Al-Khatib)** |
+| **Cleaned Hourly Weather** | `data/processed/api_cleaned.csv` | CSV ($9,384\times 13$) | ✅ 100% Complete (0 NaNs) | **الخطيب (Mahmoud Alkhateeb)** |
 | **Fused Primary-API Dataset** | `data/processed/primary_api_fused.csv` | CSV ($7,674\times 34$) | ✅ Pre-merged & Imputed | **الخطيب & عبد الرحمن** |
 | **Raw Open-Meteo Ingestion** | `data/raw/api_weather.csv` | CSV ($9,384\times 12$) | ✅ Raw Archive | Archive |
 | **Production Module** | `src/api.py` | Python 3 Module | ✅ Executable via CLI | DevOps / Repo |
 | **Interactive Notebook** | `notebooks/04_api_integration.ipynb` | Jupyter Notebook | ✅ Fully Executed (11/11 cells)| Evaluation / Defense |
 | **Visual Gallery** | `reports/figures/api_*.png` | PNG (150 DPI) | ✅ 5 Figures Generated | Presentation / Report |
 
-#### Handover Snippet for Al-Khatib (`05_data_integration.ipynb`)
+#### Handover Snippet for Mahmoud Alkhateeb (`05_data_integration.ipynb`)
 ```python
 import pandas as pd
 
-# Load Ahmad's pre-merged dataset (already Left-Joined on datetime with 100% match rate)
+# Load Ahmed Wael's pre-merged dataset (already Left-Joined on datetime with 100% match rate)
 # Includes imputed T_fused and RH_fused + all Open-Meteo weather features
 fused_df = pd.read_csv("data/processed/primary_api_fused.csv")
 
-# Extract calendar date for daily Left Join with Karim's scraped weather
+# Extract calendar date for daily Left Join with Kareem Soliman's scraped weather
 fused_df["date"] = pd.to_datetime(fused_df["datetime"]).dt.strftime("%Y-%m-%d")
 
-# Load Karim's cleaned daily scraped dataset
+# Load Kareem Soliman's cleaned daily scraped dataset
 scraped_df = pd.read_csv("data/processed/scraped_cleaned.csv")
 
 # Final master merge
@@ -734,21 +740,21 @@ print("Master shape:", master_df.shape)  # 7,674 rows x 50 columns!
 
 ---
 
-## 8. Work by Al-Khatib (الخطيب) — Multi-Source Data Integration & Feature Engineering
+## 8. Work by Mahmoud Alkhateeb (الخطيب) — Multi-Source Data Integration & Feature Engineering
 
-> **Engineer:** Al-Khatib (الخطيب)  
+> **Engineer:** Mahmoud Alkhateeb (الخطيب)  
 > **Role:** Data Integration & Feature Engineering Specialist  
-> **Inputs:** `primary_cleaned.csv` (Sama), `api_cleaned.csv` (Ahmad), `scraped_cleaned.csv` (Karim)  
+> **Inputs:** `primary_cleaned.csv` (Sama Amr), `api_cleaned.csv` (Ahmed Wael), `scraped_cleaned.csv` (Kareem Soliman)  
 > **Executable Script:** [`src/integration.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/integration.py)  
 > **Interactive Notebook:** [`notebooks/05_data_integration.ipynb`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/notebooks/05_data_integration.ipynb)  
 > **Master Deliverable:** [`data/final/final_dataset.csv`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/final/final_dataset.csv) *(7,674 rows × 69 columns)*  
 > **Audit Report:** [`data/final/integration_audit_report.json`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/data/final/integration_audit_report.json)
 
 ### 8.1 Scope & Objectives
-Al-Khatib unified all three cleaned data streams into a single, leak-free, model-ready master dataset (`data/final/final_dataset.csv`):
+Mahmoud Alkhateeb unified all three cleaned data streams into a single, leak-free, model-ready master dataset (`data/final/final_dataset.csv`):
 1. Standardized join keys across all three sources (`datetime` at hourly resolution and `date` at daily resolution) and verified zero duplicate keys prior to merging.
 2. Computed causal past-only rolling and lag meteorological features on the gap-free 9,384-hour API grid *before* joining, preventing rolling windows from shifting across the 187 time gaps in `primary_cleaned.csv`.
-3. Executed two consecutive Left Joins preserving 100% of Sama's 7,674 primary measurements with zero row multiplication and zero unmatched records.
+3. Executed two consecutive Left Joins preserving 100% of Sama Amr's 7,674 primary measurements with zero row multiplication and zero unmatched records.
 4. Enforced strict missing-value governance and programmatic anti-leakage assertions.
 5. Benchmarked the integrated feature set across three chronological stages using train-only imputation inside an `sklearn.pipeline.Pipeline`.
 
@@ -758,10 +764,10 @@ Al-Khatib unified all three cleaned data streams into a single, leak-free, model
 
 ```mermaid
 flowchart TD
-    P["Primary Dataset (Sama)<br>Hourly: datetime<br>(7,674 rows, NMHC dropped)"] --> M1{"Stage 1: Hourly Left Join<br>key: datetime (1:1)<br>100.00% Match"}
-    A["Open-Meteo API (Ahmad)<br>Gap-free 9,384h Grid<br>+ Pre-Join Causal Lags & Wind Vectors"] --> M1
+    P["Primary Dataset (Sama Amr)<br>Hourly: datetime<br>(7,674 rows, NMHC dropped)"] --> M1{"Stage 1: Hourly Left Join<br>key: datetime (1:1)<br>100.00% Match"}
+    A["Open-Meteo API (Ahmed Wael)<br>Gap-free 9,384h Grid<br>+ Pre-Join Causal Lags & Wind Vectors"] --> M1
     M1 --> M2{"Stage 2: Daily Left Join<br>key: date (N:1)<br>100.00% Match"}
-    K["Scraped Weather (Karim)<br>355 Daily Summaries<br>(daily_* prefix)"] --> M2
+    K["Scraped Weather (Kareem Soliman)<br>355 Daily Summaries<br>(daily_* prefix)"] --> M2
     M2 --> FE["Cross-Source Fusion & Temporal Features<br>- T_fused, RH_fused, gradients<br>- hour/dow/month sin & cos, rush hour<br>- stagnation_index, diurnal range"]
     FE --> VAL["Automated Validation & Anti-Leakage Gate<br>0 Target Nulls | 0 Duplicates | 0 Merge NaNs"]
     VAL --> F["Master Modeling Dataset<br>data/final/final_dataset.csv<br>(7,674 rows x 69 columns)"]
@@ -778,7 +784,7 @@ flowchart TD
 
 | Governance Rule | Decision Implemented in `src/integration.py` | Engineering Justification |
 | :--- | :--- | :--- |
-| **`NMHC(GT)` Removal** | Dropped from `final_dataset.csv`. | Had 6,784 / 7,674 (**88.40%**) missing values per Sama's audit; dropping avoids synthetic noise. |
+| **`NMHC(GT)` Removal** | Dropped from `final_dataset.csv`. | Had 6,784 / 7,674 (**88.40%**) missing values per Sama Amr's audit; dropping avoids synthetic noise. |
 | **Raw `Date`, `Time` & `rain`** | Dropped redundant raw strings & duplicate `rain`. | `datetime` and `date` capture full chronology; total liquid depth is captured by `precipitation`. |
 | **Scraped Metadata Prose** | Excluded `alignment_note`, `collection_timestamp`, etc. | Provenance text belongs in `scraped_cleaned.csv`, not in ML modeling tables. |
 | **`T` & `RH` Sensor Gaps** | Fused into `T_fused`, `RH_fused` + `sensor_board_outage_flag`. | Resolves all **330** simultaneous outage NaNs using 100%-complete regional API measurements. |
@@ -810,7 +816,7 @@ Evaluated on a strict chronological **80% train (6,139 rows) / 20% test (1,535 r
 
 ---
 
-### 8.6 Visual Gallery — Figures Produced by Al-Khatib (الخطيب)
+### 8.6 Visual Gallery — Figures Produced by Mahmoud Alkhateeb (الخطيب)
 
 #### Figure 1: Left Join Coverage & Missingness Resolution Audit
 ![Integration Match Audit](reports/figures/integration_match_audit.png)
@@ -826,7 +832,7 @@ Evaluated on a strict chronological **80% train (6,139 rows) / 20% test (1,535 r
 
 ---
 
-### 8.7 Al-Khatib's Deliverables & Handover to Abdelrahman
+### 8.7 Mahmoud Alkhateeb's Deliverables & Handover to Abdelrahman
 
 | Deliverable | Path | Format | Status | Recipient |
 | :--- | :--- | :--- | :---: | :--- |
@@ -967,11 +973,11 @@ Hold-out Permutation Importance (10 repeats, mean increase in test RMSE when shu
 
 All Phase 6 deliverables have been built, verified, and packaged:
 
-1. **Interactive Streamlit Application ([`app/app.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/app/app.py))**:
+1. **Interactive Streamlit Application ([`app/app.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/app/app.py)) — [Live App Link](https://air-pollution-level-prediction-bdvpx49zmaahuttwxnn2dh.streamlit.app/)**:
    - **Tab 1 — Live CO(GT) Predictor**: Real-time sliders for onboard chemical sensors, Open-Meteo meteorological variables, and timestamp inputs (`hour`, `month`, `day_of_week`), dynamically building the exact 66-column feature vector (`models/best_co_model.joblib`), plus a **Simulate Sensor Board Outage** toggle that sets the 9 onboard sensor channels plus `temp_gradient` and `humidity_gradient` to `NaN` (`sensor_board_outage_flag = 1`) to demonstrate automatic weather + `NOx(GT)`/`NO2(GT)` fallback, accompanied by a Good/Moderate/High badge and Plotly gauge.
    - **Tab 2 — Batch CSV Prediction**: 24-row hold-out sample CSV download, CSV upload, interactive Plotly forecast chart with air-quality threshold bands, and batch prediction CSV download.
    - **Tab 3 — Model & Evaluation Dashboard**: Interactive Plotly visualizations for the 9-model benchmark, 1,535-hour chronological hold-out tracking with outage markers, operating regime breakdown, and top-15 permutation importances.
-   - **Tab 4 — CRISP-DM Project Overview**: Full team summary (Sama, Karim, Ahmad, Al-Khatib, Abdelrahman) and filterable gallery of `reports/figures/*.png`.
+   - **Tab 4 — CRISP-DM Project Overview**: Full team summary (Sama Amr, Kareem Soliman, Ahmed Wael, Mahmoud Alkhateeb, Abdelrahman) and filterable gallery of `reports/figures/*.png`.
 2. **Technical Final Report ([`reports/final_report.pdf`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/reports/final_report.pdf))**:
    - Generated programmatically via [`src/build_report.py`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/src/build_report.py) using `reportlab` — **13 pages**, **21 embedded figures**, covering all 6 CRISP-DM phases, every engineer's methodology, evaluation metrics, limitations, and deployment.
 3. **Graduation Defense Presentation ([`presentation/presentation.pptx`](file:///d:/DEPI/Final%20Project/Air-Pollution-Level-Prediction/presentation/presentation.pptx))**:
@@ -1003,16 +1009,16 @@ pip install -r requirements.txt
 Execute the self-contained pipeline modules from the project root:
 
 ```bash
-# 1. Run Primary Dataset Cleaning & Initial EDA (Sama)
+# 1. Run Primary Dataset Cleaning & Initial EDA (Sama Amr)
 python -m src.primary_cleaning
 
-# 2. Run Web Scraping & Meteorological Engineering (Karim)
+# 2. Run Web Scraping & Meteorological Engineering (Kareem Soliman)
 python -m src.scraping
 
-# 3. Run External API Integration & Feature Fusion (Ahmad)
+# 3. Run External API Integration & Feature Fusion (Ahmed Wael)
 python -m src.api
 
-# 4. Run Multi-Source Integration & Feature Engineering (Al-Khatib)
+# 4. Run Multi-Source Integration & Feature Engineering (Mahmoud Alkhateeb)
 python -m src.integration
 
 # 5. Run Final EDA, Modeling & Evaluation (Abdelrahman)
