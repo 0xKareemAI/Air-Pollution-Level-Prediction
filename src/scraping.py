@@ -1,5 +1,5 @@
 """
-Karim's Web Scraping Module for the Air Pollution Level Prediction project.
+Kareem Soliman's Web Scraping Module for the Air Pollution Level Prediction project.
 
 Target:
     Timeanddate.com — Historical Daily Weather Data for Rome, Italy.
@@ -568,7 +568,7 @@ def run_pipeline() -> Tuple[pd.DataFrame, pd.DataFrame]:
 
     print("=" * 70)
     print("AIR POLLUTION PREDICTION PROJECT — WEB SCRAPING WORKFLOW")
-    print("Module Owner: Karim")
+    print("Module Owner: Kareem Soliman")
     print("=" * 70)
 
     # 1. Audit Site & Robots.txt

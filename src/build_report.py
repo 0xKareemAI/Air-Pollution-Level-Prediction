@@ -137,7 +137,7 @@ class NumberedReportCanvas(canvas.Canvas):
             self.drawString(
                 MARGIN_L,
                 0.85 * cm,
-                "Team: Sama · Karim · Ahmad · Al-Khatib · Abdelrahman  |  Target: CO(GT) mg/m³",
+                "Team: Sama Amr · Kareem Soliman · Ahmed Wael · Mahmoud Alkhateeb · Abdelrahman  |  Target: CO(GT) mg/m³",
             )
             self.setFont("Helvetica-Bold", 8)
             self.setFillColor(NAVY)
@@ -676,7 +676,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     crisp_rows = [
         ["1. Business Understanding", "Define CO(GT) forecasting objective, regression KPIs (RMSE, MAE, R2), and outage-resilience goal.", "Task Charter, README.md"],
         ["2. Data Understanding", "Audit UCI raw schema (9,471 lines), -200 sentinel codes, missingness rates, and Tukey IQR outliers.", "01_data_understanding.ipynb"],
-        ["3. Data Preparation", "Primary cleaning (Sama), Timeanddate scraping (Karim), Open-Meteo API & fusion (Ahmad), Left Joins & 69-col FE (Al-Khatib).", "src/primary_cleaning.py, scraping.py, api.py, integration.py"],
+        ["3. Data Preparation", "Primary cleaning (Sama Amr), Timeanddate scraping (Kareem Soliman), Open-Meteo API & fusion (Ahmed Wael), Left Joins & 69-col FE (Mahmoud Alkhateeb).", "src/primary_cleaning.py, scraping.py, api.py, integration.py"],
         ["4. Modeling", "Chronological 80/20 split, 5-fold TimeSeriesSplit CV across 9 models (7 families + 2 tuned), leak-free Pipelines.", "07_modeling.ipynb, src/modeling.py"],
         ["5. Evaluation", "Hold-out test evaluation, residual diagnostics, permutation importance, and 9 operating-regime stress tests.", "08_evaluation.ipynb, modeling_evaluation_report.json"],
         ["6. Deployment", "Interactive Streamlit inference app (Normal & Sensor Outage modes), technical PDF report, and defense deck.", "app/app.py, final_report.pdf, presentation.pptx"],
@@ -693,17 +693,17 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
 
     story.append(Paragraph("2.1 Team Responsibilities & Handover Chain", styles["SectionH2"]))
     team_rows = [
-        ["Sama", "Primary Dataset & Initial EDA", "Parsed UCI CSV, replaced -200 with NaN, dropped 1,683 missing CO(GT) rows, audited NMHC(GT) 88.40% missingness.", "primary_cleaned.csv (7,674 x 16), missing_values_report.csv"],
-        ["Karim", "Web Scraping & Daily Weather", "Audited robots.txt, discovered Sep 2009 archive limit, scraped 1,685 sub-daily obs (2010-2011), built seasonal proxy.", "scraped_cleaned.csv (355d), scraped_cleaned_unaligned.csv (426d)"],
-        ["Ahmad", "External API & Feature Fusion", "Ingested 9,384 hourly Open-Meteo ERA5 records, fused T/RH (r=0.9508 / 0.6894), proved -7.68% RMSE drop.", "api_cleaned.csv (9,384 x 13), primary_api_fused.csv"],
-        ["Al-Khatib", "Multi-Source Integration & FE", "Computed causal API rolling features, executed 100% Left Joins (datetime & date), ran 3-stage benchmark.", "final_dataset.csv (7,674 x 69), integration_audit_report.json"],
+        ["Sama Amr", "Primary Dataset & Initial EDA", "Parsed UCI CSV, replaced -200 with NaN, dropped 1,683 missing CO(GT) rows, audited NMHC(GT) 88.40% missingness.", "primary_cleaned.csv (7,674 x 16), missing_values_report.csv"],
+        ["Kareem Soliman", "Web Scraping & Daily Weather", "Audited robots.txt, discovered Sep 2009 archive limit, scraped 1,685 sub-daily obs (2010-2011), built seasonal proxy.", "scraped_cleaned.csv (355d), scraped_cleaned_unaligned.csv (426d)"],
+        ["Ahmed Wael", "External API & Feature Fusion", "Ingested 9,384 hourly Open-Meteo ERA5 records, fused T/RH (r=0.9508 / 0.6894), proved -7.68% RMSE drop.", "api_cleaned.csv (9,384 x 13), primary_api_fused.csv"],
+        ["Mahmoud Alkhateeb", "Multi-Source Integration & FE", "Computed causal API rolling features, executed 100% Left Joins (datetime & date), ran 3-stage benchmark.", "final_dataset.csv (7,674 x 69), integration_audit_report.json"],
         ["Abdelrahman", "Final EDA, Modeling & Evaluation", "Multivariate EDA, 9-model TimeSeriesSplit benchmark, ExtraTrees tuning, regime & outage evaluation, deployment.", "best_co_model.joblib, model_comparison.csv, final_report.pdf"],
     ]
     story.append(
         make_table(
             ["Engineer", "Role", "Core Engineering Decisions", "Handover Deliverables"],
             team_rows,
-            [2.4 * cm, 3.6 * cm, 7.1 * cm, 4.5 * cm],
+            [3.1 * cm, 3.4 * cm, 6.6 * cm, 4.5 * cm],
             styles,
         )
     )
@@ -722,13 +722,13 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     )
 
     # =======================================================================
-    # PAGE 3-4: PHASE 2 & 3A — SAMA (PRIMARY CLEANING & INITIAL EDA)
+    # PAGE 3-4: PHASE 2 & 3A — SAMA AMR (PRIMARY CLEANING & INITIAL EDA)
     # =======================================================================
     story.append(PageBreak())
-    story.extend(section_banner("3. Phase 2 & 3A: Primary Dataset Cleaning & Initial EDA (Sama)", styles))
+    story.extend(section_banner("3. Phase 2 & 3A: Primary Dataset Cleaning & Initial EDA (Sama Amr)", styles))
     story.append(
         Paragraph(
-            "Sama established the clean analytical baseline from the raw UCI Air Quality dataset "
+            "Sama Amr established the clean analytical baseline from the raw UCI Air Quality dataset "
             "(<b>data/raw/air_quality.csv</b>, originally semicolon-delimited with European comma decimals). "
             "The raw file contained <b>9,471 lines</b>, including trailing empty rows and unnamed columns from "
             "spreadsheet export. Dropping fully empty records yielded <b>9,357 valid candidate hourly rows</b>.",
@@ -764,7 +764,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
         bullet(
             "<b>NMHC(GT) Decommissioning Audit:</b> As documented in <i>data/processed/missing_values_report.csv</i>, "
             "<b>NMHC(GT)</b> had <b>6,784 missing values (88.40%)</b> because the analyzer failed early in deployment. "
-            "Sama recommended dropping <i>NMHC(GT)</i> before modeling while retaining the remaining 11 sensor/weather "
+            "Sama Amr recommended dropping <i>NMHC(GT)</i> before modeling while retaining the remaining 11 sensor/weather "
             "columns (4.30%–5.42% missing) for leak-free training-fold imputation.",
             styles,
         )
@@ -791,7 +791,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(Spacer(1, 3))
     story.append(
         make_table(
-            ["Column", "Missing Count", "Missing %", "Sama's Governance Decision"],
+            ["Column", "Missing Count", "Missing %", "Sama Amr's Governance Decision"],
             missing_table_rows,
             [3.4 * cm, 2.7 * cm, 2.4 * cm, 9.1 * cm],
             styles,
@@ -815,9 +815,9 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         two_figures_row(
             "target_distribution.png",
-            "Fig 3.1: CO(GT) target histogram & KDE showing right-skewed urban pollution distribution (Sama).",
+            "Fig 3.1: CO(GT) target histogram & KDE showing right-skewed urban pollution distribution (Sama Amr).",
             "co_time_series.png",
-            "Fig 3.2: Hourly CO(GT) trajectory (Mar 2004 - Apr 2005) highlighting winter inversion peaks (Sama).",
+            "Fig 3.2: Hourly CO(GT) trajectory (Mar 2004 - Apr 2005) highlighting winter inversion peaks (Sama Amr).",
             styles,
             max_height=5.3 * cm,
         )
@@ -825,22 +825,22 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         two_figures_row(
             "correlation_heatmap.png",
-            "Fig 3.3: Primary dataset Pearson correlation matrix — strong sensor collinearity (Sama).",
+            "Fig 3.3: Primary dataset Pearson correlation matrix — strong sensor collinearity (Sama Amr).",
             "outliers_boxplot.png",
-            "Fig 3.4: Tukey IQR outlier profile across chemical and environmental variables (Sama).",
+            "Fig 3.4: Tukey IQR outlier profile across chemical and environmental variables (Sama Amr).",
             styles,
             max_height=6.2 * cm,
         )
     )
 
     # =======================================================================
-    # PAGE 5: PHASE 3B — KARIM (WEB SCRAPING & METEOROLOGICAL ENGINEERING)
+    # PAGE 5: PHASE 3B — KAREEM SOLIMAN (WEB SCRAPING & METEOROLOGICAL ENGINEERING)
     # =======================================================================
     story.append(PageBreak())
-    story.extend(section_banner("4. Phase 3B: Web Scraping & Meteorological Engineering (Karim)", styles))
+    story.extend(section_banner("4. Phase 3B: Web Scraping & Meteorological Engineering (Kareem Soliman)", styles))
     story.append(
         Paragraph(
-            "Karim independently sourced daily historical weather observations for Rome from <b>Timeanddate.com</b> "
+            "Kareem Soliman independently sourced daily historical weather observations for Rome from <b>Timeanddate.com</b> "
             "(<i>/weather/italy/rome/historic</i>) using <i>Requests</i>, <i>BeautifulSoup</i>, and an embedded "
             "JavaScript JSON extractor in <b>src/scraping.py</b>.",
             styles["Body"],
@@ -868,10 +868,10 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         bullet(
             "<b>Seasonal Calendar Proxy &amp; Dual-Delivery Architecture:</b> To avoid contaminating 2004–2005 sensor "
-            "records with 2026 fallback weather, Karim scraped an authentic 14-month cycle from the earliest complete "
+            "records with 2026 fallback weather, Kareem Soliman scraped an authentic 14-month cycle from the earliest complete "
             "archive (<b>March 2010 – April 2011</b>, yielding <b>1,685 sub-daily observations</b> across <b>426 days</b> "
             "in <i>scraped_cleaned_unaligned.csv</i>) and aligned a month-day <b>seasonal calendar proxy</b> "
-            "(<i>scraped_cleaned.csv</i>, <b>355 days</b>) matching <b>100.0%</b> of Sama's primary dates.",
+            "(<i>scraped_cleaned.csv</i>, <b>355 days</b>) matching <b>100.0%</b> of Sama Amr's primary dates.",
             styles,
         )
     )
@@ -881,7 +881,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
             "Methodological Integrity: Transparent Proxy Documentation",
             "Every aligned record carries explicit provenance metadata (<i>alignment_method='seasonal_calendar_proxy'</i> "
             "and <i>original_scraped_date</i>). Because 2010–2011 weather captures Rome's climatological seasonality "
-            "rather than exact 2004–2005 hourly shocks, real-time hourly fidelity is provided by Ahmad's Open-Meteo ERA5 stream.",
+            "rather than exact 2004–2005 hourly shocks, real-time hourly fidelity is provided by Ahmed Wael's Open-Meteo ERA5 stream.",
             styles,
             accent=AMBER,
             bg=AMBER_BG,
@@ -909,22 +909,22 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         two_figures_row(
             "scraped_temperature_trend.png",
-            "Fig 4.1: Scraped daily temperature envelope (Mean/Min/Max) across Rome's annual cycle (Karim).",
+            "Fig 4.1: Scraped daily temperature envelope (Mean/Min/Max) across Rome's annual cycle (Kareem Soliman).",
             "scraped_precipitation_monthly.png",
-            "Fig 4.2: Monthly precipitation day counts highlighting wet autumn/winter vs dry summer (Karim).",
+            "Fig 4.2: Monthly precipitation day counts highlighting wet autumn/winter vs dry summer (Kareem Soliman).",
             styles,
             max_height=5.2 * cm,
         )
     )
 
     # =======================================================================
-    # PAGE 6: PHASE 3C — AHMAD (EXTERNAL API INTEGRATION & FEATURE FUSION)
+    # PAGE 6: PHASE 3C — AHMED WAEL (EXTERNAL API INTEGRATION & FEATURE FUSION)
     # =======================================================================
     story.append(PageBreak())
-    story.extend(section_banner("5. Phase 3C: Open-Meteo API Integration & Feature Fusion (Ahmad)", styles))
+    story.extend(section_banner("5. Phase 3C: Open-Meteo API Integration & Feature Fusion (Ahmed Wael)", styles))
     story.append(
         Paragraph(
-            "Ahmad queried the <b>Open-Meteo Historical Weather API</b> (ECMWF ERA5 reanalysis) anchored at Rome "
+            "Ahmed Wael queried the <b>Open-Meteo Historical Weather API</b> (ECMWF ERA5 reanalysis) anchored at Rome "
             "(<b>41.9028&deg;N, 12.4964&deg;E</b>, timezone <b>Europe/Rome</b>) via <b>src/api.py</b>, ingesting "
             "<b>9,384 continuous hourly timestamps</b> (391 days, <i>2004-03-10 00:00</i> to <i>2005-04-04 23:00</i>) "
             "across 12 atmospheric variables with <b>0 missing values</b> and <b>0 duplicates</b>.",
@@ -978,7 +978,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         scaled_figure(
             "api_primary_temperature_comparison.png",
-            "Fig 5.1: Calibration scatter & time-series tracking between primary sensor T and Open-Meteo temperature_2m (r = 0.9508) (Ahmad).",
+            "Fig 5.1: Calibration scatter & time-series tracking between primary sensor T and Open-Meteo temperature_2m (r = 0.9508) (Ahmed Wael).",
             styles,
             max_height=5.2 * cm,
         )
@@ -986,22 +986,22 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         two_figures_row(
             "new_features_correlation_with_target.png",
-            "Fig 5.2: Correlation of Open-Meteo drivers with CO(GT) — pressure trapping (+0.1763) vs wind dispersion (Ahmad).",
+            "Fig 5.2: Correlation of Open-Meteo drivers with CO(GT) — pressure trapping (+0.1763) vs wind dispersion (Ahmed Wael).",
             "feature_importance_comparison.png",
-            "Fig 5.3: Random Forest feature importance gain after introducing Open-Meteo variables (Ahmad).",
+            "Fig 5.3: Random Forest feature importance gain after introducing Open-Meteo variables (Ahmed Wael).",
             styles,
             max_height=5.0 * cm,
         )
     )
 
     # =======================================================================
-    # PAGE 7: PHASE 3D — AL-KHATIB (MULTI-SOURCE INTEGRATION & FE)
+    # PAGE 7: PHASE 3D — MAHMOUD ALKHATEEB (MULTI-SOURCE INTEGRATION & FE)
     # =======================================================================
     story.append(PageBreak())
-    story.extend(section_banner("6. Phase 3D: Multi-Source Integration & Feature Engineering (Al-Khatib)", styles))
+    story.extend(section_banner("6. Phase 3D: Multi-Source Integration & Feature Engineering (Mahmoud Alkhateeb)", styles))
     story.append(
         Paragraph(
-            "Al-Khatib unified all three cleaned streams in <b>src/integration.py</b> to produce the master "
+            "Mahmoud Alkhateeb unified all three cleaned streams in <b>src/integration.py</b> to produce the master "
             f"modeling dataset <b>data/final/final_dataset.csv ({ds_rows:,} &times; {ds_cols})</b> and verified "
             "join integrity in <b>data/final/integration_audit_report.json</b>.",
             styles["Body"],
@@ -1011,10 +1011,10 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(Paragraph("6.1 Causal Pre-Join Engineering & Two-Stage Left Joins", styles["SectionH2"]))
     story.append(
         bullet(
-            "<b>Gap-Free Rolling Windows Before Join:</b> Sama's cleaned sensor table contains 187 temporal gaps "
+            "<b>Gap-Free Rolling Windows Before Join:</b> Sama Amr's cleaned sensor table contains 187 temporal gaps "
             "(missing CO(GT) hours). Computing rolling means/sums after joining would distort time windows across gaps. "
-            "Al-Khatib therefore computed all 6h/24h rolling wind, precipitation, pressure, and temperature dynamics on "
-            "Ahmad's gap-free 9,384-hour API grid <i>before</i> joining.",
+            "Mahmoud Alkhateeb therefore computed all 6h/24h rolling wind, precipitation, pressure, and temperature dynamics on "
+            "Ahmed Wael's gap-free 9,384-hour API grid <i>before</i> joining.",
             styles,
         )
     )
@@ -1022,7 +1022,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
         bullet(
             f"<b>100.00% Match Rate Left Joins:</b> Stage 1 joined primary sensors with enriched hourly API features "
             f"on <i>datetime</i> (1:1, <b>{integ['join_audit']['hourly_api_matched_rows']:,}/7,674</b> matched, 0 unmatched); "
-            f"Stage 2 joined Karim's daily summaries on <i>date</i> (N:1, <b>{integ['join_audit']['daily_scraped_matched_rows']:,}/7,674</b> "
+            f"Stage 2 joined Kareem Soliman's daily summaries on <i>date</i> (N:1, <b>{integ['join_audit']['daily_scraped_matched_rows']:,}/7,674</b> "
             f"matched, 0 unmatched). Zero row multiplication and zero merge-induced nulls occurred.",
             styles,
         )
@@ -1057,9 +1057,9 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         two_figures_row(
             "integration_match_audit.png",
-            "Fig 6.1: 100% Left Join match audit & retained sensor null profile (Al-Khatib).",
+            "Fig 6.1: 100% Left Join match audit & retained sensor null profile (Mahmoud Alkhateeb).",
             "engineered_features_correlation.png",
-            "Fig 6.2: Top engineered & exogenous feature correlations with CO(GT) (Al-Khatib).",
+            "Fig 6.2: Top engineered & exogenous feature correlations with CO(GT) (Mahmoud Alkhateeb).",
             styles,
             max_height=4.8 * cm,
         )
@@ -1090,7 +1090,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         scaled_figure(
             "integration_benchmark_comparison.png",
-            "Fig 6.3: 3-stage chronological benchmark (Test R2 0.8169 -> 0.8447 -> 0.8664; RMSE -14.60%) (Al-Khatib).",
+            "Fig 6.3: 3-stage chronological benchmark (Test R2 0.8169 -> 0.8447 -> 0.8664; RMSE -14.60%) (Mahmoud Alkhateeb).",
             styles,
             max_height=5.5 * cm,
         )
@@ -1098,7 +1098,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         scaled_figure(
             "temporal_co_patterns.png",
-            "Fig 6.4: Diurnal rush-hour bimodal peaks (07-09h, 17-20h) and weekday vs weekend CO(GT) profile (Al-Khatib).",
+            "Fig 6.4: Diurnal rush-hour bimodal peaks (07-09h, 17-20h) and weekday vs weekend CO(GT) profile (Mahmoud Alkhateeb).",
             styles,
             max_height=5.5 * cm,
         )
@@ -1388,7 +1388,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
     story.append(
         Paragraph(
             "The winning pipeline is serialized at <b>models/best_co_model.joblib</b> and served via an interactive "
-            "four-tab web application (<b>app/app.py</b>, launched via <i>python -m streamlit run app/app.py</i>). "
+            "four-tab web application (<b>app/app.py</b>, launched locally via <i>python -m streamlit run app/app.py</i> and deployed live at <font color='#0F766E'><u>https://air-pollution-level-prediction-bdvpx49zmaahuttwxnn2dh.streamlit.app/</u></font>). "
             "Because the serialized artifact wraps both the <i>ColumnTransformer</i> and <i>ExtraTreesRegressor</i>, "
             "the application accepts raw 66-column feature frames directly — including <i>np.nan</i> sensor values.",
             styles["Body"],
@@ -1399,7 +1399,7 @@ def build_story(data: dict[str, Any], styles: dict[str, ParagraphStyle]) -> list
         ["Tab 1: Live CO(GT) Predictor", "Sliders for onboard sensors, Open-Meteo weather, and timestamp; 'Simulate Sensor Board Outage' toggle sets 9 onboard channels + gradients to NaN and outage_flag=1.", "Real-time mg/m3 gauge + Good/Moderate/High badge"],
         ["Tab 2: Batch CSV Prediction", "24-row sample template download, custom CSV upload, automated schema alignment, and bulk CO(GT) inference.", "Interactive time-series chart & CSV export"],
         ["Tab 3: Model & Eval Dashboard", "Interactive Plotly visuals for 9-model CV/test comparison, 1,535h chronological tracking, regimes, and permutation importance.", "Executive model audit"],
-        ["Tab 4: CRISP-DM Project Overview", "Complete team attribution (Sama, Karim, Ahmad, Al-Khatib, Abdelrahman), data lineage, and curated pipeline figures.", "Defense walkthrough"],
+        ["Tab 4: CRISP-DM Project Overview", "Complete team attribution (Sama Amr, Kareem Soliman, Ahmed Wael, Mahmoud Alkhateeb, Abdelrahman), data lineage, and curated pipeline figures.", "Defense walkthrough"],
     ]
     story.append(
         make_table(
@@ -1491,7 +1491,7 @@ def build_report(output_path: Path = OUTPUT_PDF_PATH) -> Path:
         topMargin=MARGIN_T,
         bottomMargin=MARGIN_B,
         title="Air Pollution Level Prediction — Final CRISP-DM Technical Report",
-        author="DEPI Graduation Team (Sama, Karim, Ahmad, Al-Khatib, Abdelrahman)",
+        author="DEPI Graduation Team (Sama Amr, Kareem Soliman, Ahmed Wael, Mahmoud Alkhateeb, Abdelrahman)",
         subject="Urban CO(GT) Forecasting in Rome, Italy",
     )
     doc.build(story, canvasmaker=NumberedReportCanvas)
