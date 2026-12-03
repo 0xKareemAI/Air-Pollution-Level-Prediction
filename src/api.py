@@ -1,5 +1,5 @@
 """
-Ahmad's External API Integration Module for the Air Pollution Level Prediction project.
+Ahmed Wael's External API Integration Module for the Air Pollution Level Prediction project.
 
 Target:
     Open-Meteo Historical Weather API (ERA5 Reanalysis) — Hourly meteorological features
@@ -7,7 +7,7 @@ Target:
     Target Period: 2004-03-10 00:00:00 to 2005-04-04 23:00:00
 
 Inputs:
-    data/processed/primary_cleaned.csv (Sama's cleaned dataset for temporal matching)
+    data/processed/primary_cleaned.csv (Sama Amr's cleaned dataset for temporal matching)
     Open-Meteo Archive API endpoint: https://archive-api.open-meteo.com/v1/archive
 
 Outputs:
@@ -502,14 +502,14 @@ def make_api_plots(
 # =====================================================================
 
 def run_pipeline() -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
-    """Execute Ahmad's complete API extraction, merging, and evaluation pipeline."""
+    """Execute Ahmed Wael's complete API extraction, merging, and evaluation pipeline."""
     DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
     DATA_PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
     print("=" * 75)
     print("AIR POLLUTION PREDICTION PROJECT — EXTERNAL API INTEGRATION")
-    print("Module Owner: Ahmad (أحمد)")
+    print("Module Owner: Ahmed Wael (أحمد)")
     print("=" * 75)
 
     # 1. Fetch raw API data
@@ -533,7 +533,7 @@ def run_pipeline() -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
     api_cleaned_df.to_csv(cleaned_csv_path, index=False)
     print(f"[2] Cleaned API weather data saved to: {cleaned_csv_path} (Shape: {api_cleaned_df.shape})")
 
-    # 3. Merge similar columns with Sama's primary dataset
+    # 3. Merge similar columns with Sama Amr's primary dataset
     if not PRIMARY_CLEANED_PATH.exists():
         raise FileNotFoundError(f"Primary cleaned dataset not found at {PRIMARY_CLEANED_PATH}")
 
@@ -564,7 +564,7 @@ def run_pipeline() -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
     print(f"\n[5] EDA & Diagnostic Figures saved to: {FIGURES_DIR}")
 
     print("\n" + "=" * 75)
-    print("AHMAD'S API INTEGRATION AUDIT SUMMARY")
+    print("AHMED WAEL'S API INTEGRATION AUDIT SUMMARY")
     print("=" * 75)
     print(f"Summary: {eval_results['summary']}")
     print("=" * 75)

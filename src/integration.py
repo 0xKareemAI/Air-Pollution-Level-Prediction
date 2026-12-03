@@ -1,10 +1,10 @@
 """
-Al-Khatib's Data Integration & Feature Engineering Module for the Air Pollution Level Prediction project.
+Mahmoud Alkhateeb's Data Integration & Feature Engineering Module for the Air Pollution Level Prediction project.
 
 Inputs:
-    data/processed/primary_cleaned.csv  (Sama's cleaned hourly sensor dataset, 7,674 rows)
-    data/processed/api_cleaned.csv      (Ahmad's cleaned hourly Open-Meteo reanalysis, 9,384 rows)
-    data/processed/scraped_cleaned.csv  (Karim's cleaned daily Timeanddate weather, 355 days)
+    data/processed/primary_cleaned.csv  (Sama Amr's cleaned hourly sensor dataset, 7,674 rows)
+    data/processed/api_cleaned.csv      (Ahmed Wael's cleaned hourly Open-Meteo reanalysis, 9,384 rows)
+    data/processed/scraped_cleaned.csv  (Kareem Soliman's cleaned daily Timeanddate weather, 355 days)
 
 Outputs:
     data/final/final_dataset.csv
@@ -186,7 +186,7 @@ def integrate_sources(
     base = primary_df.copy()
     initial_rows = len(base)
 
-    # Drop NMHC(GT) per Sama's missingness audit (88.40% missing) and raw string Date/Time
+    # Drop NMHC(GT) per Sama Amr's missingness audit (88.40% missing) and raw string Date/Time
     cols_to_drop = [c for c in ["NMHC(GT)", "Date", "Time"] if c in base.columns]
     base = base.drop(columns=cols_to_drop)
 
@@ -589,13 +589,13 @@ def make_integration_plots(
 # =====================================================================
 
 def run_pipeline() -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    """Execute Al-Khatib's full multi-source integration and feature engineering pipeline."""
+    """Execute Mahmoud Alkhateeb's full multi-source integration and feature engineering pipeline."""
     FINAL_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
     print("=" * 75)
     print("AIR POLLUTION PREDICTION PROJECT — MULTI-SOURCE DATA INTEGRATION")
-    print("Module Owner: Al-Khatib (الخطيب)")
+    print("Module Owner: Mahmoud Alkhateeb (الخطيب)")
     print("=" * 75)
 
     # 1. Load cleaned sources

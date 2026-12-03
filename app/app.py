@@ -73,24 +73,24 @@ MONTH_LABELS = [
 ]
 
 FIGURE_METADATA: Dict[str, Tuple[str, str]] = {
-    "target_distribution.png": ("Sama (Phase 2)", "Target CO(GT) distribution highlighting right-skewed urban peaks."),
-    "feature_distributions.png": ("Sama (Phase 2)", "Histograms of chemical sensors and ambient meteorological variables."),
-    "correlation_heatmap.png": ("Sama (Phase 2)", "Primary sensor correlation matrix."),
-    "co_time_series.png": ("Sama (Phase 2)", "Hourly CO(GT) trajectory across March 2004 – April 2005."),
-    "outliers_boxplot.png": ("Sama (Phase 2)", "Tukey IQR outlier spread across numerical primary features."),
-    "scraped_temperature_trend.png": ("Karim (Phase 3)", "Timeanddate daily temperature envelope (Mean/Min/Max) for Rome."),
-    "scraped_weather_distributions.png": ("Karim (Phase 3)", "Empirical distributions of scraped daily weather variables."),
-    "scraped_precipitation_monthly.png": ("Karim (Phase 3)", "Monthly precipitation days across Rome's Mediterranean seasons."),
-    "scraped_weather_conditions.png": ("Karim (Phase 3)", "Frequency of dominant daily weather conditions."),
-    "api_weather_trends.png": ("Ahmad (Phase 3)", "Open-Meteo hourly reanalysis profiles for Rome (2004–2005)."),
-    "api_primary_temperature_comparison.png": ("Ahmad (Phase 3)", "Primary sensor T vs Open-Meteo temperature_2m (r = 0.9508)."),
-    "api_primary_humidity_comparison.png": ("Ahmad (Phase 3)", "Primary sensor RH vs Open-Meteo relative_humidity_2m (r = 0.6894)."),
-    "new_features_correlation_with_target.png": ("Ahmad (Phase 3)", "Pearson correlations of Open-Meteo features with CO(GT)."),
-    "feature_importance_comparison.png": ("Ahmad (Phase 3)", "Baseline vs weather-augmented feature importance comparison."),
-    "integration_match_audit.png": ("Al-Khatib (Phase 3)", "Left-join match rates (100%) and retained sensor missingness audit."),
-    "temporal_co_patterns.png": ("Al-Khatib (Phase 3)", "Diurnal rush-hour and weekday vs weekend CO(GT) patterns."),
-    "engineered_features_correlation.png": ("Al-Khatib (Phase 3)", "Top engineered and exogenous feature correlations with CO(GT)."),
-    "integration_benchmark_comparison.png": ("Al-Khatib (Phase 3)", "3-stage chronological benchmark (R2: 0.8169 -> 0.8447 -> 0.8664)."),
+    "target_distribution.png": ("Sama Amr (Phase 2)", "Target CO(GT) distribution highlighting right-skewed urban peaks."),
+    "feature_distributions.png": ("Sama Amr (Phase 2)", "Histograms of chemical sensors and ambient meteorological variables."),
+    "correlation_heatmap.png": ("Sama Amr (Phase 2)", "Primary sensor correlation matrix."),
+    "co_time_series.png": ("Sama Amr (Phase 2)", "Hourly CO(GT) trajectory across March 2004 – April 2005."),
+    "outliers_boxplot.png": ("Sama Amr (Phase 2)", "Tukey IQR outlier spread across numerical primary features."),
+    "scraped_temperature_trend.png": ("Kareem Soliman (Phase 3)", "Timeanddate daily temperature envelope (Mean/Min/Max) for Rome."),
+    "scraped_weather_distributions.png": ("Kareem Soliman (Phase 3)", "Empirical distributions of scraped daily weather variables."),
+    "scraped_precipitation_monthly.png": ("Kareem Soliman (Phase 3)", "Monthly precipitation days across Rome's Mediterranean seasons."),
+    "scraped_weather_conditions.png": ("Kareem Soliman (Phase 3)", "Frequency of dominant daily weather conditions."),
+    "api_weather_trends.png": ("Ahmed Wael (Phase 3)", "Open-Meteo hourly reanalysis profiles for Rome (2004–2005)."),
+    "api_primary_temperature_comparison.png": ("Ahmed Wael (Phase 3)", "Primary sensor T vs Open-Meteo temperature_2m (r = 0.9508)."),
+    "api_primary_humidity_comparison.png": ("Ahmed Wael (Phase 3)", "Primary sensor RH vs Open-Meteo relative_humidity_2m (r = 0.6894)."),
+    "new_features_correlation_with_target.png": ("Ahmed Wael (Phase 3)", "Pearson correlations of Open-Meteo features with CO(GT)."),
+    "feature_importance_comparison.png": ("Ahmed Wael (Phase 3)", "Baseline vs weather-augmented feature importance comparison."),
+    "integration_match_audit.png": ("Mahmoud Alkhateeb (Phase 3)", "Left-join match rates (100%) and retained sensor missingness audit."),
+    "temporal_co_patterns.png": ("Mahmoud Alkhateeb (Phase 3)", "Diurnal rush-hour and weekday vs weekend CO(GT) patterns."),
+    "engineered_features_correlation.png": ("Mahmoud Alkhateeb (Phase 3)", "Top engineered and exogenous feature correlations with CO(GT)."),
+    "integration_benchmark_comparison.png": ("Mahmoud Alkhateeb (Phase 3)", "3-stage chronological benchmark (R2: 0.8169 -> 0.8447 -> 0.8664)."),
     "final_eda_correlation_heatmap.png": ("Abdelrahman (Phase 4)", "Final dataset top-14 correlation matrix with CO(GT)."),
     "final_eda_weather_vs_co.png": ("Abdelrahman (Phase 4)", "Atmospheric pressure, wind speed, temperature, and rain vs CO(GT)."),
     "final_eda_seasonal_rush_heatmap.png": ("Abdelrahman (Phase 4)", "Mean CO(GT) heatmaps by season, weekday, and hour of day."),
@@ -1218,7 +1218,7 @@ def render_overview_tab(
     st.markdown("#### Team Contributions & CRISP-DM Phases")
     team_rows = [
         {
-            "Member": "Sama (سما)",
+            "Member": "Sama Amr (سما)",
             "CRISP-DM Focus": "Phases 1–3: Primary Dataset & Initial EDA",
             "Key Engineering & Findings": (
                 "Cleaned AirQualityUCI (`-200` → `NaN`), unified ISO `datetime`, dropped 1,683 missing-target rows "
@@ -1227,7 +1227,7 @@ def render_overview_tab(
             "Deliverables": "`src/primary_cleaning.py`, `primary_cleaned.csv`, `missing_values_report.csv`",
         },
         {
-            "Member": "Karim (كريم)",
+            "Member": "Kareem Soliman (كريم)",
             "CRISP-DM Focus": "Phase 3: Web Scraping & Daily Weather",
             "Key Engineering & Findings": (
                 "Audited `robots.txt` on Timeanddate.com, discovered the September 2009 historical archive boundary, "
@@ -1237,7 +1237,7 @@ def render_overview_tab(
             "Deliverables": "`src/scraping.py`, `scraped_weather.csv`, `scraped_cleaned.csv`",
         },
         {
-            "Member": "Ahmad (أحمد)",
+            "Member": "Ahmed Wael (أحمد)",
             "CRISP-DM Focus": "Phase 3: Open-Meteo API & Fusion",
             "Key Engineering & Findings": (
                 "Ingested `9,384` gap-free hourly ERA5 records for Rome (`Europe/Rome`, 0 nulls), validated `T` vs "
@@ -1247,7 +1247,7 @@ def render_overview_tab(
             "Deliverables": "`src/api.py`, `api_cleaned.csv`, `primary_api_fused.csv`",
         },
         {
-            "Member": "Al-Khatib (الخطيب)",
+            "Member": "Mahmoud Alkhateeb (الخطيب)",
             "CRISP-DM Focus": "Phase 3: Integration & Feature Engineering",
             "Key Engineering & Findings": (
                 "Computed causal past-only rolling weather windows and wind `u/v` vectors on the continuous API grid, "
@@ -1277,10 +1277,10 @@ def render_overview_tab(
 
     phase_options = [
         "All Figures",
-        "Sama (Phase 2)",
-        "Karim (Phase 3)",
-        "Ahmad (Phase 3)",
-        "Al-Khatib (Phase 3)",
+        "Sama Amr (Phase 2)",
+        "Kareem Soliman (Phase 3)",
+        "Ahmed Wael (Phase 3)",
+        "Mahmoud Alkhateeb (Phase 3)",
         "Abdelrahman (Phase 4-5)",
     ]
     selected_owner = st.selectbox("Filter Gallery by Contributor / Phase", phase_options)
@@ -1356,6 +1356,9 @@ def main() -> None:
         )
         st.markdown("---")
         st.caption("Data: UCI Air Quality (Rome) + Open-Meteo ERA5 + Timeanddate.com")
+        st.markdown("---")
+        st.markdown("**Live Cloud Deployment**")
+        st.markdown(f"[Open Streamlit Cloud App](https://air-pollution-level-prediction-bdvpx49zmaahuttwxnn2dh.streamlit.app/)")
 
     st.title("Rome Urban Air Pollution — Live CO(GT) Prediction System")
     st.caption(

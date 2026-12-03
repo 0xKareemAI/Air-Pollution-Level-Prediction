@@ -589,17 +589,17 @@ def build_slide_01_cover(prs: Presentation, m: dict) -> None:
         margin_lr=0.0,
     )
     team = [
-        ("Sama", "Primary Cleaning & EDA"),
-        ("Karim", "Web Scraping"),
-        ("Ahmad", "Open-Meteo API & Fusion"),
-        ("Al-Khatib", "Integration & Features"),
+        ("Sama Amr", "Primary Cleaning & EDA"),
+        ("Kareem Soliman", "Web Scraping"),
+        ("Ahmed Wael", "Open-Meteo API & Fusion"),
+        ("Mahmoud Alkhateeb", "Integration & Features"),
         ("Abdelrahman", "Modeling & Evaluation"),
     ]
     for idx, (name, role) in enumerate(team):
         bx = 0.75 + idx * 1.72
-        add_rect(slide, bx, 4.65, 1.62, 0.92, fill_color=NAVY_MID, border_color=TEAL, border_pt=0.8, rounded=True)
-        add_textbox(slide, bx + 0.08, 4.73, 1.46, 0.30, name, font_size=12, bold=True, color=WHITE, margin_lr=0.0)
-        add_textbox(slide, bx + 0.08, 5.04, 1.46, 0.45, role, font_size=9, color=RGBColor(0xCB, 0xD5, 0xE1), margin_lr=0.0)
+        add_rect(slide, bx, 4.65, 1.62, 1.12, fill_color=NAVY_MID, border_color=TEAL, border_pt=0.8, rounded=True)
+        add_textbox(slide, bx + 0.07, 4.72, 1.48, 0.48, name, font_size=10, bold=True, color=WHITE, margin_lr=0.0)
+        add_textbox(slide, bx + 0.07, 5.22, 1.48, 0.48, role, font_size=8.5, color=RGBColor(0xCB, 0xD5, 0xE1), margin_lr=0.0)
 
     # Footer metadata on dark cover
     add_textbox(
@@ -743,7 +743,7 @@ def build_slide_03_crispdm(prs: Presentation, m: dict) -> None:
             "Source 1: UCI Air Quality (Primary)",
             TEAL,
             [
-                ("Owner:", "Sama (data/processed/primary_cleaned.csv)"),
+                ("Owner:", "Sama Amr (data/processed/primary_cleaned.csv)"),
                 ("Granularity:", "Hourly street-level (7,674 rows × 16 cols)"),
                 ("Span:", "2004-03-10 18:00 → 2005-04-04 14:00"),
                 ("Signals:", "5 metal-oxide sensors, C6H6, NOx, NO2, T, RH, AH"),
@@ -753,7 +753,7 @@ def build_slide_03_crispdm(prs: Presentation, m: dict) -> None:
             "Source 2: Open-Meteo ERA5 API",
             NAVY,
             [
-                ("Owner:", "Ahmad (data/processed/api_cleaned.csv)"),
+                ("Owner:", "Ahmed Wael (data/processed/api_cleaned.csv)"),
                 ("Granularity:", "Gap-free hourly grid (9,384 rows × 13 cols)"),
                 ("Anchor:", "Rome (41.9028°N, 12.4964°E), Europe/Rome"),
                 ("Signals:", "Temp, RH, pressure, wind, gusts, precip, clouds"),
@@ -763,7 +763,7 @@ def build_slide_03_crispdm(prs: Presentation, m: dict) -> None:
             "Source 3: Timeanddate.com Scraping",
             AMBER,
             [
-                ("Owner:", "Karim (data/processed/scraped_cleaned.csv)"),
+                ("Owner:", "Kareem Soliman (data/processed/scraped_cleaned.csv)"),
                 ("Granularity:", "Daily summaries (355 aligned / 426 unaligned)"),
                 ("Source:", "Mar 2010 – Apr 2011 archive (1,685 sub-daily obs)"),
                 ("Signals:", "Daily temp min/max/mean, pressure, rain, condition"),
@@ -795,7 +795,7 @@ def build_slide_03_crispdm(prs: Presentation, m: dict) -> None:
         6.22,
         12.0,
         0.60,
-        "Al-Khatib's integration pipeline produces 7,674 chronological hours × 69 columns (65 numeric + 1 categorical + 2 keys + 1 target) with 0 duplicate timestamps, 0 merge-induced nulls, and programmatic anti-leakage validation.",
+        "Mahmoud Alkhateeb's integration pipeline produces 7,674 chronological hours × 69 columns (65 numeric + 1 categorical + 2 keys + 1 target) with 0 duplicate timestamps, 0 merge-induced nulls, and programmatic anti-leakage validation.",
         font_size=10.5,
         color=TEXT_DARK,
         margin_lr=0.0,
@@ -815,28 +815,28 @@ def build_slide_04_team(prs: Presentation, m: dict) -> None:
     headers = ["Engineer", "CRISP-DM Role", "Core Responsibilities", "Code & Notebooks", "Primary Outputs"]
     rows = [
         [
-            "Sama (سما)",
+            "Sama Amr (سما)",
             "Primary Data & Initial EDA",
             "Ingest semicolon CSV, replace -200 → NaN, build datetime, isolate valid CO(GT), audit NMHC (88.40%), IQR outliers.",
             "src/primary_cleaning.py\n01_data_understanding\n02_primary_cleaning",
             "primary_cleaned.csv (7,674×16)\nmissing_values_report.csv\n5 EDA figures",
         ],
         [
-            "Karim (كريم)",
+            "Kareem Soliman (كريم)",
             "Web Scraping & Daily Weather",
             "Audit robots.txt, uncover Sep 2009 archive limit, scrape 1,685 sub-daily obs, aggregate daily stats, seasonal proxy alignment.",
             "src/scraping.py\n03_web_scraping.ipynb",
             "scraped_weather.csv (1,685)\nscraped_cleaned.csv (355d)\nscraped_cleaned_unaligned (426d)",
         ],
         [
-            "Ahmad (أحمد)",
+            "Ahmed Wael (أحمد)",
             "External API & Feature Fusion",
             "Query Open-Meteo ERA5 hourly API (9,384h, 0 NaNs), fuse T_fused & RH_fused (330 NaNs→0), microclimate gradients & RF check.",
             "src/api.py\n04_api_integration.ipynb",
             "api_cleaned.csv (9,384×13)\nprimary_api_fused.csv (7,674×34)\n5 API calibration figures",
         ],
         [
-            "Al-Khatib (الخطيب)",
+            "Mahmoud Alkhateeb (الخطيب)",
             "Integration & Feature Eng.",
             "Compute pre-join causal lags on gap-free grid, execute 2-stage Left Join (100% match), anti-leakage gate & 3-stage benchmark.",
             "src/integration.py\n05_data_integration.ipynb",
@@ -858,7 +858,7 @@ def build_slide_04_team(prs: Presentation, m: dict) -> None:
         4.75,
         headers,
         rows,
-        col_widths=[1.80, 1.95, 4.18, 2.25, 2.25],
+        col_widths=[2.15, 1.85, 3.98, 2.20, 2.25],
         font_size=9.5,
     )
 
@@ -893,8 +893,8 @@ def build_slide_05_sama(prs: Presentation, m: dict) -> None:
     add_header_footer(
         slide,
         5,
-        "Phase 2–3 • Sama",
-        "Sama: Primary Cleaning & Initial EDA",
+        "Phase 2–3 • Sama Amr",
+        "Sama Amr: Primary Cleaning & Initial EDA",
         "src/primary_cleaning.py  •  7,674 × 16 Clean Baseline",
     )
 
@@ -929,7 +929,7 @@ def build_slide_05_sama(prs: Presentation, m: dict) -> None:
         1.12,
         7.28,
         2.62,
-        "Figure: Target CO(GT) Distribution — Right-skewed urban emissions (Sama)",
+        "Figure: Target CO(GT) Distribution — Right-skewed urban emissions (Sama Amr)",
     )
     add_picture_fit(
         slide,
@@ -938,7 +938,7 @@ def build_slide_05_sama(prs: Presentation, m: dict) -> None:
         3.88,
         7.28,
         3.06,
-        "Figure: Primary Chemical Sensor Correlation Matrix (Sama)",
+        "Figure: Primary Chemical Sensor Correlation Matrix (Sama Amr)",
     )
 
 
@@ -947,8 +947,8 @@ def build_slide_06_karim(prs: Presentation, m: dict) -> None:
     add_header_footer(
         slide,
         6,
-        "Phase 3 • Karim",
-        "Karim: Web Scraping & Sep 2009 Archive Discovery",
+        "Phase 3 • Kareem Soliman",
+        "Kareem Soliman: Web Scraping & Sep 2009 Archive Discovery",
         "src/scraping.py  •  Timeanddate.com Rome METAR",
     )
 
@@ -1000,8 +1000,8 @@ def build_slide_07_ahmad(prs: Presentation, m: dict) -> None:
     add_header_footer(
         slide,
         7,
-        "Phase 3 • Ahmad",
-        "Ahmad: Open-Meteo API & Atmospheric Fusion",
+        "Phase 3 • Ahmed Wael",
+        "Ahmed Wael: Open-Meteo API & Atmospheric Fusion",
         "src/api.py  •  ECMWF ERA5 Reanalysis (Europe/Rome)",
     )
 
@@ -1058,8 +1058,8 @@ def build_slide_08_alkhatib(prs: Presentation, m: dict) -> None:
     add_header_footer(
         slide,
         8,
-        "Phase 3 • Al-Khatib",
-        "Al-Khatib: Multi-Source Integration & 3-Stage Benchmark",
+        "Phase 3 • Mahmoud Alkhateeb",
+        "Mahmoud Alkhateeb: Multi-Source Integration & 3-Stage Benchmark",
         "src/integration.py  •  data/final/final_dataset.csv",
     )
 
@@ -1421,7 +1421,7 @@ def build_slide_13_deployment(prs: Presentation, m: dict) -> None:
         13,
         "Phase 6 • Deployment",
         "Interactive Streamlit Web Application (app/app.py)",
-        "Serialized Pipeline: models/best_co_model.joblib (66 Features)",
+        "Live Demo: https://air-pollution-level-prediction-bdvpx49zmaahuttwxnn2dh.streamlit.app/",
     )
 
     # Architecture Flow Strip
@@ -1555,7 +1555,7 @@ def build_slide_14_closing(prs: Presentation, m: dict) -> None:
             ("Winning Model:", f"ExtraTrees (Tuned), R²={best['r2']:.4f}"),
             ("Test Error:", f"RMSE={best['rmse']:.4f}, MAE={best['mae']:.4f}"),
             ("Outage Resilience:", f"{outage['count']}h fallback R²={outage['r2']:.4f}"),
-            ("Live App:", "4-tab Streamlit + joblib"),
+            ("Live App:", "https://air-pollution-level-prediction-bdvpx49zmaahuttwxnn2dh.streamlit.app/"),
         ],
         font_size=10.5,
         space_after=8,
@@ -1589,7 +1589,7 @@ def build_slide_14_closing(prs: Presentation, m: dict) -> None:
         6.04,
         12.0,
         0.78,
-        "Team: Sama (Primary Cleaning)  •  Karim (Web Scraping)  •  Ahmad (Open-Meteo API)  •  Al-Khatib (Integration & Features)  •  Abdelrahman (Modeling & Evaluation)\nAll artifacts verified: src/*.py  |  data/final/final_dataset.csv  |  models/best_co_model.joblib  |  app/app.py  |  reports/final_report.pdf  |  presentation/presentation.pptx",
+        "Team: Sama Amr (Primary Cleaning)  •  Kareem Soliman (Web Scraping)  •  Ahmed Wael (Open-Meteo API)  •  Mahmoud Alkhateeb (Integration & Features)  •  Abdelrahman (Modeling & Evaluation)\nAll artifacts verified: src/*.py  |  data/final/final_dataset.csv  |  models/best_co_model.joblib  |  app/app.py  |  reports/final_report.pdf  |  presentation/presentation.pptx",
         font_size=10.5,
         color=TEXT_DARK,
         margin_lr=0.0,
